@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>토익스피킹 140+ CBT 트레이너</title>
 <meta name="claude:search" content="토익스피킹 11문항을 실제 시험 순서와 준비·답변 시간 그대로 재현하는 모바일 CBT 연습 웹입니다. 말한 내용을 음성인식으로 텍스트로 받아 지문 읽기는 단어별 정답·오답을, 나머지 문항은 구조·핵심어·분량을 점검합니다. 상단에 고득점 노하우와 마이크 인식 체크가 있고, 실전형 모의고사 10회분이 들어 있습니다. TOEIC Speaking practice simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +48,7 @@ details[open]>summary::after{content:"－"}
 <header class="hero">
   <h1>토익스피킹 140+ CBT 트레이너</h1>
   <p>실제 시험 순서·시간 그대로 11문항. 말한 내용이 글자로 바로 나오고, 맞은 곳·틀린 곳을 확인할 수 있어요.</p>
-  <span class="goal">목표 IH · 140점 이상</span><span class="fz" id="fz" role="group" aria-label="글자 크기"><button data-z="0.92">작게</button><button data-z="1">보통</button><button data-z="1.12">크게</button></span>
+  <span class="goal">목표 IH · 140점 이상</span><span class="sm mut" style="margin-left:8px">버전 12.10-5</span><span class="fz" id="fz" role="group" aria-label="글자 크기"><button data-z="0.92">작게</button><button data-z="1">보통</button><button data-z="1.12">크게</button></span>
 </header>
 
 <style>
@@ -485,7 +486,8 @@ function stage(q,showQ){const T=TESTS[S.t],m=QM(q);let h="";
 function setPhase(kind,label,sec,left){S.phase=kind;$("#plabel").textContent=label;$("#ptime").textContent=sec?fmt(left):"–";
  $("#pbar").style.width=sec?((sec-left)/sec*100)+"%":"0%";$("#timer").classList.toggle("resp",kind==="resp");
  $("#ansBox").classList.toggle("dim",kind!=="resp"&&kind!=="done");
- $("#skip").textContent=kind==="resp"?"답변 완료 ▶":"건너뛰기 ▶";Mic.ui()}
+ $("#skip").textContent=kind==="resp"?"답변 완료 ▶":kind==="done"?(S.q<10?"다음 문항 ▶":S.mode==="exam"?"전체 결과 보기 ▶":"다시 하기 ▶"):"건너뛰기 ▶";
+ $("#plabel").textContent=kind==="done"&&label==="채점 결과"?"채점 완료 · 결과 확인 후 [다음 문항 ▶]":label;Mic.ui()}
 function phase(id,kind,label,sec){return new Promise(res=>{S.skip=false;const t0=Date.now();setPhase(kind,label,sec,sec);
  const h=setInterval(()=>{if(id!==S.run){clearInterval(h);res(true);return}
   const el=(Date.now()-t0)/1000,left=Math.max(0,Math.ceil(sec-el));$("#ptime").textContent=fmt(left);$("#pbar").style.width=Math.min(100,el/sec*100)+"%";
@@ -540,7 +542,7 @@ ta.addEventListener("input",()=>{updWC();koCheck()});
 $("#micBtn").innerHTML=MIC;$("#chkMic").innerHTML=MIC;
 $("#micBtn").addEventListener("click",()=>{unlock();Mic.bind(ta,pel,$("#micBtn"));Mic.toggle()});
 $("#clr").addEventListener("click",()=>{ta.value="";pel.textContent="";updWC()});
-$("#skip").addEventListener("click",()=>{S.skip=true;hush()});
+$("#skip").addEventListener("click",()=>{if(S.phase==="done"){if(!resEl.innerHTML)return;if(S.q<10)runQ(S.q+1);else if(S.mode==="exam")review();else runQ(S.q);return}S.skip=true;hush()});
 $("#quit").addEventListener("click",()=>{S.run++;S.active=false;Mic.stop();hush();$("#exam").hidden=true;$("#ansBox").hidden=false;$("#home").hidden=false;renderHist();window.scrollTo(0,0)});
 
 /* ───────── 마이크 체크 ───────── */
