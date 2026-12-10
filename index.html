@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토익스피킹 140+ CBT 트레이너</title>
+<meta name="claude:search" content="토익스피킹 11문항을 실제 시험 순서와 준비·답변 시간 그대로 재현하는 모바일 CBT 연습 웹입니다. 말한 내용을 음성인식으로 텍스트로 받아 지문 읽기는 단어별 정답·오답을, 나머지 문항은 구조·핵심어·분량을 점검합니다. 상단에 고득점 노하우와 마이크 인식 체크가 있고, 실전형 모의고사 10회분이 들어 있습니다. TOEIC Speaking practice simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험장 CBT 화면처럼 단정하고 집중되는 도구
+   IDEA: 실제 토익스피킹 수험 단말기 — 상단 문항 바, 카운트다운, 녹음 버튼
+   PICTURE: 진행 중인 문항 화면(타이머 바 + 녹음 패널)이 곧 그림
+   COLOUR and TYPE: 흰 바탕, 신호 블루 #0a5cff, 타이머 앰버, 녹음 레드, 정답 그린 / Figtree + Noto Sans KR
+   LAYOUT: 휴대폰 한 열, 760px 중앙 정렬, 시험 중엔 상단 바 고정 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0e1116);--card:light-dark(#ffffff,#171b22);--ink:light-dark(#14171c,#e9edf3);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#e1e6ee,#2a313c);--blue:#0a5cff;--blueS:light-dark(#e8efff,#16264a);--amber:#ffb400;--red:#e6261f;--green:#00a05a;--greenS:light-dark(#e3f6ec,#123222);--redS:light-dark(#fde8e7,#3a1716);--amberS:light-dark(#fff4d6,#3a2e0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+button,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;cursor:pointer}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details>summary{cursor:pointer;list-style:none;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"＋";color:var(--blue);font-size:22px}
+details[open]>summary::after{content:"－"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:22px 2px 6px}
+.hero h1{font-size:clamp(28px,7vw,40px);font-weight:800}
+.hero p{margin:8px 0 0;color:var(--mut)}
+.goal{display:inline-flex;gap:6px;align-items:center;background:var(--blueS);color:var(--blue);font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px;margin-top:10px}
+</style>
+<div class="wrap" id="home">
+<header class="hero">
+  <h1>토익스피킹 140+ CBT 트레이너</h1>
+  <p>실제 시험 순서·시간 그대로 11문항. 말한 내용이 글자로 바로 나오고, 맞은 곳·틀린 곳을 확인할 수 있어요.</p>
+  <span class="goal">목표 IH · 140점 이상</span>
+</header>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.tabs button{flex:none;min-height:38px;border-radius:999px;font-size:14px;scroll-snap-align:start}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tip{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tip li{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
+.tip b{color:var(--blue)}
+.tmpl{font-family:Figtree,system-ui;background:var(--blueS);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:8px}
+.tmpl em{font-style:normal;color:var(--blue);font-weight:700}
+</style>
+<details class="card" id="tips" open>
+  <summary>고득점 노하우 · 연습 전에 매번 보기</summary>
+  <div class="tabs" id="tipTabs" role="tablist"></div>
+  <div id="tipBody"></div>
+</details>
+
+<style>
+.eng{display:flex;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:var(--bg);font-size:14px;margin:8px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
+.dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}
+.mic{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);border-color:var(--red);color:#fff;flex:none}
+.mic svg{width:24px;height:24px}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,38,31,.5)}100%{box-shadow:0 0 0 16px rgba(230,38,31,0)}}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;font-size:16px;line-height:1.55;resize:vertical}
+.partial{min-height:24px;margin:6px 2px;color:var(--blue);font-style:italic;font-size:15px}
+.kbHint{background:var(--amberS);border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 8px}
+.say{background:var(--amberS);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+</style>
+<details class="card" id="micCheck">
+  <summary>마이크 · 음성인식 체크</summary>
+  <style>
+  .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .steps li{display:flex;gap:10px;align-items:flex-start;font-size:15px;background:var(--bg);border-radius:12px;padding:9px 12px}
+  .steps i{font-style:normal;font-weight:800;width:1.2em;flex:none;text-align:center}
+  .steps .ok i{color:var(--green)}.steps .no i{color:var(--red)}.steps .run i{color:var(--amber)}
+  .fix{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
+  .fix.good{background:var(--greenS)}.fix.bad{background:var(--redS)}.fix.warn{background:var(--amberS)}
+  .fix ol{margin:6px 0 0;padding-left:20px}.fix li{margin:3px 0}
+  .cd{font-variant-numeric:tabular-nums;font-weight:800;color:var(--blue)}
+  </style>
+  <p class="sm mut" style="margin:4px 0 0">버튼 하나로 마이크 → 받아쓰기 순서로 자동 점검하고, 안 되면 내 폰에 맞는 해결 방법을 알려 줘요.</p>
+  <button class="pri big" id="wzGo">음성 입력 자동 테스트 시작</button>
+  <ol class="steps" id="wzSteps"></ol>
+  <div id="wzOut"></div>
+  <h3 style="font-size:15px;margin-top:18px">직접 테스트</h3>
+  <div class="eng"><span class="dot" id="engDot"></span><span id="engTxt">음성인식 엔진 확인 중…</span></div>
+  <p class="sm mut" style="margin:4px 0 10px">아래 문장을 영어로 읽어 보세요. 인식된 글자가 그대로 나오고, 정확도가 표시됩니다.</p>
+  <div class="say" id="chkSample">The weekly meeting will be held in conference room B at three o'clock this afternoon.</div>
+  <div class="row" style="margin-top:12px">
+    <button class="mic" id="chkMic" aria-label="말하기 시작/정지"></button>
+    <div><b id="chkState">탭해서 말하기</b><div class="sm mut">다시 탭하면 멈춰요</div></div>
+  </div>
+  <p class="partial" id="chkPartial"></p>
+  <p class="kbHint" hidden>이 화면은 마이크 버튼이 막혀 있어요. <b>아래 입력칸을 누르고 → 키보드를 영어(English)로 바꾼 뒤 → 키보드의 🎤 받아쓰기</b>로 말하세요. 한글 키보드 상태면 한국어로 받아써져요.</p>
+  <textarea id="chkTxt" placeholder="인식된 문장이 여기에 그대로 나옵니다. 음성인식이 안 되면 이 칸을 누르고 키보드의 마이크(받아쓰기) 버튼으로 말해 보세요."></textarea>
+  <div class="row" style="margin-top:8px"><button id="chkClr">텍스트 지우기</button><button id="chkScore">정확도 확인</button><button id="chkSpeak">원어민 발음 듣기</button></div>
+  <div id="chkRes" style="margin-top:10px"></div>
+  <ul class="tip sm" style="margin-top:12px">
+    <li><b>안드로이드</b>: Chrome 브라우저에서 가장 잘 됩니다. 처음 한 번 마이크 허용을 눌러 주세요.</li>
+    <li><b>아이폰</b>: Safari에서 열고, 설정 → 일반 → 키보드 → 받아쓰기 켜기. 버튼 인식이 안 되면 입력칸을 누른 뒤 키보드 🎤로 말하면 똑같이 연습됩니다.</li>
+    <li><b>Claude 앱 안에서 볼 때</b>는 마이크가 막혀 있을 수 있어요. 그때는 키보드 받아쓰기를 쓰거나, 이 페이지를 휴대폰 브라우저에서 따로 열어 주세요.</li>
+  </ul>
+</details>
+
+<style>
+.tests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.tests button{padding:0;font-size:15px}
+.tests button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.qgrid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 10px;min-height:58px;text-align:left}
+.qgrid small{color:var(--mut);font-weight:400;font-size:13px}
+.big{width:100%;min-height:54px;font-size:17px;margin-top:12px}
+</style>
+<section class="card">
+  <h2 style="font-size:22px">모의고사 선택</h2>
+  <p class="sm mut" style="margin:6px 0 0">실전형 10회분 · 최근 출제 경향 토픽으로 새로 만든 문제예요 (ETS 실제 기출 원문 아님)</p>
+  <div class="tests" id="tests"></div>
+  <button class="pri big" id="startExam">실전 모의고사 시작 (11문항 · 약 20분)</button>
+  <h3 style="font-size:17px;margin-top:20px">문항별 연습</h3>
+  <p class="sm mut" style="margin:4px 0 0">약한 유형만 골라서 시간 재고 반복하세요</p>
+  <div class="qgrid" id="qgrid"></div>
+</section>
+
+<style>
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.track{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.hist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+</style>
+<section class="card">
+  <div class="row" style="justify-content:space-between"><h2 style="font-size:22px">나의 연습 기록</h2><button id="histClr" class="sm">기록 지우기</button></div>
+  <p class="sm mut" style="margin:6px 0 0">유형별 평균 (자동 추정 점수 기준 · 이 기기에만 저장)</p>
+  <div class="bars" id="bars"></div>
+  <ul class="hist" id="hist"></ul>
+</section>
+</div>
+
+<style>
+#exam{max-width:760px;margin:0 auto;padding:0 0 60px}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--card);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top b{font-size:17px;white-space:nowrap}
+.top .pn{flex:1;font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top button{min-height:38px;background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
+.timer{background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+.tl{display:flex;justify-content:space-between;align-items:baseline}
+.tl b{font-size:16px}
+.tl .t{font-size:clamp(30px,9vw,40px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.prog{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s linear}
+.timer.resp .prog i{background:var(--red)}.timer.resp .tl b{color:var(--red)}
+.ex{padding:0 14px}
+.dir{font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.passage{font-size:19px;line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.scene{background:var(--sb);border-radius:16px;padding:18px 10px;margin-top:12px;display:grid;gap:10px;aspect-ratio:4/3;align-content:space-evenly;box-shadow:inset 0 -40px 60px rgba(0,0,0,.06)}
+.scene div{display:flex;justify-content:space-around;font-size:clamp(38px,12vw,64px);line-height:1}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.qbox .topic{font-size:14px;color:var(--mut)}
+.qbox .q{font-size:18px;font-weight:600;margin-top:8px}
+table.info{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;background:var(--card);border-radius:12px;overflow:hidden}
+table.info caption{caption-side:top;text-align:left;font-weight:800;font-size:15px;padding:10px 12px;background:var(--blueS);color:var(--ink)}
+table.info td{border-top:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.info td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.ans.dim{opacity:.55}
+.wc{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+</style>
+<section id="exam" hidden>
+  <div class="top"><b id="qno">Q1 / 11</b><span class="pn" id="pname"></span><button id="quit">종료</button></div>
+  <div class="timer" id="timer"><div class="tl"><b id="plabel">준비</b><span class="t" id="ptime">0:45</span></div><div class="prog"><i id="pbar"></i></div></div>
+  <div class="ex">
+    <div class="say" id="sayBox" hidden style="margin-top:12px">문제 음성 재생 중…</div>
+    <div class="dir" id="dir"></div>
+    <div id="stage"></div>
+    <div class="ans dim" id="ansBox">
+      <div class="row">
+        <button class="mic" id="micBtn" aria-label="말하기 시작/정지"></button>
+        <div><b id="micState">답변 시간에 탭해서 말하기</b><div class="sm mut" id="micSub">인식된 글자가 아래에 그대로 나와요</div></div>
+        <span class="wc" id="wc">0 words</span>
+      </div>
+      <p class="partial" id="partial"></p>
+      <div class="fix warn" id="koWarn" hidden></div>
+      <p class="kbHint" hidden>마이크 버튼 대신 <b>입력칸을 누르고 → 키보드를 영어(English)로 → 🎤 받아쓰기</b>로 답하세요. 타이머·채점은 똑같이 됩니다.</p>
+      <textarea id="ansTxt" placeholder="답변이 여기에 텍스트로 나옵니다. 키보드의 마이크(받아쓰기)로 입력해도 됩니다."></textarea>
+      <div class="row" style="margin-top:8px"><button id="clr">텍스트 지우기</button><button id="skip" class="pri" style="margin-left:auto">건너뛰기 ▶</button></div>
+    </div>
+    <div id="result"></div>
+  </div>
+</section>
+
+<style>
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-size:40px;font-weight:800;line-height:1;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;border-radius:999px;padding:4px 10px;background:var(--bg)}
+.chip.ok{background:var(--greenS);color:var(--green);font-weight:600}
+.chip.no{background:var(--redS);color:var(--red);font-weight:600}
+.diff{font-size:17px;line-height:1.9;margin-top:10px}
+.diff .ok{color:var(--green)}
+.diff .miss{color:var(--red);text-decoration:line-through;background:var(--redS);border-radius:4px;padding:0 2px}
+.diff .ex{color:#b7791f;background:var(--amberS);border-radius:4px;padding:0 3px}
+.model{background:var(--blueS);border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+.mx div{background:var(--bg);border-radius:12px;padding:8px 4px}
+.mx b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.mx span{font-size:12px;color:var(--mut)}
+.rv h3{font-size:17px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;max-width:92vw}
+</style>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ───────── 문제 데이터: 실전형 10회 (자체 제작) ───────── */
+const TESTS=[
+{r:["Thank you for shopping at Fresh Valley Market. This week only, we are offering special discounts on fruit, vegetables, and dairy products. Be sure to visit our bakery section, where fresh bread is baked every morning. If you sign up for our membership card today, you will receive a free reusable shopping bag. We appreciate your business and hope you enjoy your visit.",
+"Welcome to the Riverside History Museum. Before we begin today's tour, please make sure your phones are switched to silent mode. Our guided tour will cover the ancient tools gallery, the local farming exhibit, and the modern art hall. The tour lasts about one hour. Photography is allowed, but please do not use a flash inside the galleries."],
+p:[{bg:"#f4e3cf",e:"🪟 🪴 🪟/👩‍💻 ☕ 🧑‍💼/🪑 🍰 🪑",k:["cafe","laptop","woman","man","coffee","window","plant","table"],m:"This picture was taken in a cafe. In the middle of the picture, a woman is working on her laptop. Next to her, a man in a suit is looking at something. There is a cup of coffee and a piece of cake on the table. In the background, I can see large windows and some plants. Overall, it looks like a relaxing afternoon."},
+{bg:"#e4ebf7",e:"📊 🖥️ 📋/🧑‍💼 👩‍💼 🧑‍💼/🗂️ ☕ 📝",k:["office","meeting","presentation","screen","chart","pointing","documents","listening"],m:"This picture was taken in an office meeting room. In the middle, a woman is giving a presentation. She is pointing at a chart on the screen. On the left and right, two men are listening carefully. There are some documents and a coffee cup on the table. It seems like they are having an important meeting."}],
+q:{t:"Imagine that a British marketing firm is doing research in your country. You have agreed to participate in a telephone interview about coffee shops.",qs:["How often do you go to a coffee shop, and who do you usually go with?","What do you usually order at a coffee shop? Why?","If a new coffee shop opened in your neighborhood, what would make you visit it often? Why?"],m:["I go to a coffee shop about three times a week, and I usually go with my coworkers after lunch.","I usually order an iced americano because it is refreshing and it has no sugar. It also helps me stay focused at work.","If a new coffee shop opened in my neighborhood, comfortable seats would make me visit often. That is because I like to read or work on my laptop for a long time. Also, if they offered a discount for regular customers, I would definitely go there more often."]},
+i:{h:"Asia Business Leadership Conference · Grand Hotel · May 14",rows:[["9:00–9:30 AM","Welcome speech — Chris Lee, CEO"],["9:30–10:30 AM","Workshop: Effective Team Communication — Sandra Kim"],["10:30–11:30 AM","Lecture: Leading Remote Teams — Daniel Park"],["11:30 AM–12:30 PM","Lunch — Main Hall"],["1:00–2:00 PM","Workshop: Managing Remote Projects — Maria Gomez"],["2:00–3:00 PM","Panel discussion: The Future of Leadership"]],c:"Hi, this is Jason. I'm attending the leadership conference next week, but I lost my schedule. I'd like to ask you some questions.",qs:["What time does the conference start, and what is the first event?","I heard the lunch will be served in the hotel restaurant. Is that right?","I'm especially interested in remote work. Could you tell me about all the sessions related to remote work?"],m:["The conference starts at 9 a.m. with a welcome speech by Chris Lee, the CEO.","Actually, no. The lunch will be served in the Main Hall from 11:30 to 12:30.","Sure. There are two sessions related to remote work. First, from 10:30 to 11:30, Daniel Park will give a lecture on leading remote teams. Second, from 1 to 2 p.m., Maria Gomez will lead a workshop on managing remote projects."]},
+o:{q:"Do you agree or disagree with the following statement? Working from home is more productive than working at the office. Give specific reasons and examples to support your opinion.",m:"I agree that working from home is more productive than working at the office. First, I can save a lot of time because I don't have to commute. For example, it takes me over one hour to get to my office, so working from home gives me two extra hours every day. Second, there are fewer distractions at home. At the office, coworkers often stop by to chat, and I lose my focus. At home, I can concentrate on my tasks in a quiet environment. For these reasons, I believe working from home is more productive."}},
+
+{r:["Good morning, this is Lisa Chang with your local weather update. Today will be sunny and warm, with a high of twenty-five degrees. However, clouds will move in this evening, and light rain is expected tomorrow morning. If you are planning outdoor activities this weekend, Saturday looks like the best day, with clear skies, gentle winds, and comfortable temperatures.",
+"Attention, passengers on the flight to Singapore. Boarding will begin in ten minutes at Gate twelve. Passengers traveling with small children, elderly passengers, and those needing extra assistance are invited to board first. Please have your boarding pass and passport ready. We thank you for your patience and wish you a pleasant flight."],
+p:[{bg:"#d9f0d3",e:"🌳 ☀️ 🌳/🚴 🏃 🐕/👨‍👩‍👧 🧺 🌼",k:["park","trees","bicycle","jogging","dog","family","picnic","grass"],m:"This picture was taken in a park on a sunny day. In the middle of the picture, a man is riding a bicycle and another person is jogging. Next to them, a dog is walking on the path. In the foreground, a family is having a picnic on the grass. In the background, there are tall trees. It looks like a peaceful weekend."},
+{bg:"#fdeccf",e:"🍎 🥦 🍌/🛒 🧑 👩‍🦰/🧾 💳 🧃",k:["supermarket","fruit","vegetables","cart","pushing","choosing","shelves","paying"],m:"This picture was taken in a supermarket. On the left, a man is pushing a shopping cart. On the right, a woman is choosing some fruit. In the background, there are shelves full of apples, bananas, and vegetables. At the bottom of the picture, someone is paying at the counter. The store looks busy."}],
+q:{t:"Imagine that a technology company is doing research in your area. You have agreed to participate in a telephone interview about smartphone use.",qs:["How many hours a day do you use your smartphone, and what do you mostly use it for?","Do you prefer to read the news on your smartphone or on a computer? Why?","What are the disadvantages of using a smartphone too much? Explain why."],m:["I use my smartphone about four hours a day, and I mostly use it for messaging and watching videos.","I prefer to read the news on my smartphone because I can read it anywhere, like on the subway. It is also faster to check the headlines.","I think there are a few disadvantages of using a smartphone too much. First, it can hurt your eyes and cause neck pain. Second, people spend less time talking with family and friends face to face. For example, my family often looks at our phones during dinner, so we don't talk much."]},
+i:{h:"Job Interview Schedule · Brightway Design · Thursday, June 3 · Room 401",rows:[["9:00 AM","Emily Watson — Graphic Designer (portfolio required)"],["10:00 AM","Kevin Moore — Marketing Assistant"],["11:00 AM","Rachel Green — Graphic Designer — CANCELED"],["1:30 PM","James Lee — Web Developer"],["2:30 PM","Sophie Turner — Graphic Designer (portfolio required)"]],c:"Hi, this is Mark, the hiring manager. I don't have the interview schedule in front of me, so I need some information.",qs:["Where will the interviews take place, and what time is the first interview?","I believe we have three interviews for the graphic designer position. Is that correct?","Can you give me the details of the interviews scheduled for the afternoon?"],m:["The interviews will take place in Room 401, and the first interview is at 9 a.m. with Emily Watson.","Actually, Rachel Green's 11 o'clock interview was canceled, so there are only two interviews for the graphic designer position, with Emily Watson and Sophie Turner.","Sure. There are two interviews in the afternoon. First, at 1:30, James Lee will interview for the web developer position. Then, at 2:30, Sophie Turner will interview for the graphic designer position, and she will bring her portfolio."]},
+o:{q:"Some companies provide free fitness centers for their employees. Do you think this is a good idea? Why or why not? Give specific reasons and examples.",m:"I think providing a free fitness center for employees is a good idea. First, it helps employees stay healthy. Office workers sit for many hours, so they often have back pain. If there is a gym in the building, they can exercise during lunch or after work. Second, it can improve teamwork. For example, at my friend's company, coworkers join yoga classes together, and they became much closer. Healthy and happy employees work better. That's why I believe it is a good idea."}},
+
+{r:["Welcome to the Central City Library. Please note that starting next month, the library will be open until nine p.m. on weekdays. Our new study rooms can be reserved online, by phone, or at the front desk. In addition, we offer free computer classes for seniors every Tuesday morning. For more information, please visit our website or speak to a librarian.",
+"Tonight on Home and Garden, we will show you how to turn a small balcony into a beautiful garden. Our expert, Tom Bradley, will explain which plants grow well in small spaces, how often to water them, and how to choose the right containers. Stay with us after the break for simple tips that will help you save time and money."],
+p:[{bg:"#ffe1d6",e:"⛱️ 🏮 ⛱️/🧑‍🌾 🍅 👵/🛍️ 🥕 👦",k:["market","outdoor","umbrellas","vendor","selling","vegetables","woman","boy"],m:"This picture was taken at an outdoor market. In the center, a vendor is selling fresh tomatoes and carrots. On the right, an elderly woman is looking at the vegetables. Next to her, a boy is holding a shopping bag. In the background, there are colorful umbrellas over the stalls. The market looks lively."},
+{bg:"#e8eef7",e:"🍳 🔪 🥘/👨‍🍳 👩‍🍳 🧂/🥗 🍽️ 🧑‍🍳",k:["kitchen","chefs","cooking","pan","uniforms","cutting","plates","busy"],m:"This picture was taken in a restaurant kitchen. Some chefs are wearing white uniforms. In the middle, a man is cooking something in a pan. Next to him, a woman is cutting vegetables. In the foreground, there are plates of salad ready to be served. They look very busy preparing food."}],
+q:{t:"Imagine that a Canadian marketing firm is doing research in your country. You have agreed to participate in a telephone interview about online shopping.",qs:["When was the last time you bought something online, and what did you buy?","Do you usually read reviews before you buy something online? Why or why not?","What are the advantages of shopping online compared to shopping in a store?"],m:["The last time I bought something online was last weekend. I bought a pair of running shoes.","Yes, I always read reviews before I buy something online, because I can't see the product in person. Reviews help me check the size and quality.","There are several advantages of shopping online. First, it saves time because I don't have to go to the store. Second, it is easy to compare prices, so I can find the best deal. For example, I recently bought a laptop online, and it was much cheaper than in the store."]},
+i:{h:"New Employee Training Workshop · Hanover Inc. · Friday, March 8 · Training Center",rows:[["9:00–9:30","Orientation — Paul Kim, HR Director"],["9:30–10:30","Company Policies — Jennifer Wu"],["10:30–12:00","Customer Service Skills — Brian Scott"],["12:00–1:00","Lunch (provided) — Cafeteria, 2nd floor"],["1:00–2:30","Using the Sales Software — Brian Scott"],["2:30–3:30","Q&A with Team Managers"]],c:"Hello, I'm a new employee, and I will attend the training workshop on Friday. I have a few questions.",qs:["What time does the workshop start, and who will lead the orientation?","I heard I need to bring my own lunch. Is that right?","I heard Brian Scott is a great trainer. Can you tell me about the sessions he is leading?"],m:["The workshop starts at 9 o'clock, and the orientation will be led by Paul Kim, the HR director.","No, you don't need to. Lunch will be provided in the cafeteria on the second floor from 12 to 1.","Sure. Brian Scott is leading two sessions. First, from 10:30 to 12, he will teach customer service skills. Then, from 1 to 2:30, he will lead a session on using the sales software."]},
+o:{q:"When learning a new skill at work, which is better: learning from an experienced coworker or taking an online course? Give reasons and examples.",m:"In my opinion, learning from an experienced coworker is better than taking an online course. First, I can ask questions right away. When I don't understand something, the coworker can explain it immediately with real examples. Second, coworkers know how things actually work in our company. For example, when I started my job, a senior colleague showed me how to use our internal system. I learned much faster than I would have from a video. For these reasons, I prefer learning from an experienced coworker."}},
+
+{r:["Thank you for staying at the Ocean View Hotel. We would like to remind all guests that breakfast is served from seven to ten a.m. in the Sunrise Restaurant on the first floor. Our swimming pool, fitness center, and spa are open to guests free of charge. If you need anything during your stay, please call the front desk by pressing zero.",
+"Are you looking for headphones that are light, powerful, and comfortable? Then try the new SoundMax Pro. With its long-lasting battery, you can enjoy music for up to thirty hours. It also blocks outside noise, so you can focus on work, study, or relaxation. Visit your nearest electronics store today and get a special gift with your purchase."],
+p:[{bg:"#e2e6ef",e:"🚉 🕒 🚆/🧳 🧑‍💼 👩/🪑 📰 🧍",k:["train","station","platform","suitcase","waiting","passengers","clock","phone"],m:"This picture was taken at a train station. On the right, a train is arriving at the platform. In the middle, a man in a suit is pulling a suitcase. Next to him, a woman is checking her phone. In the background, there is a large clock on the wall. Some passengers are waiting for the train."},
+{bg:"#f3ead6",e:"🧑‍🏫 📋 🗺️/🧑‍🎓 💻 👩‍🎓/📚 ✏️ 📓",k:["classroom","teacher","students","board","laptop","notebook","books","explaining"],m:"This picture was taken in a classroom. In the front, a teacher is standing next to the board and explaining something. In the middle, some students are sitting at their desks. One student is using a laptop, and another is writing in her notebook. There are some books on the desk. They look focused on the class."}],
+q:{t:"Imagine that an entertainment magazine is doing research in your country. You have agreed to participate in a telephone interview about watching movies.",qs:["How often do you watch movies, and where do you usually watch them?","Do you prefer watching movies alone or with other people? Why?","If you were choosing a movie to watch this weekend, what would be the most important factor: the actors, the reviews, or the type of movie? Why?"],m:["I watch movies about twice a month, and I usually watch them at home on streaming services.","I prefer watching movies with other people, because we can talk about the story after the movie. It is more fun to share our opinions.","If I were choosing a movie this weekend, the reviews would be the most important factor. That's because reviews tell me whether the movie is worth my time and money. For example, last month I chose a movie with great reviews, and it was really interesting. So I always check reviews first."]},
+i:{h:"Business Trip Itinerary · Megan Clark, Sales Manager",rows:[["Mon, Oct 7 · 8:30 AM","Depart Seoul → Tokyo (Flight KE 701)"],["Mon, Oct 7 · 2:00 PM","Meeting with Sakura Electronics — Tokyo office"],["Tue, Oct 8 · 10:00 AM","Product presentation — Tokyo Convention Center"],["Tue, Oct 8 · 6:00 PM","Dinner with clients — Hotel restaurant"],["Wed, Oct 9 · 11:00 AM","Depart Tokyo → Seoul (Flight KE 706)"]],c:"Hi, this is Megan. I'm going on a business trip next week, but I can't find my itinerary. Can you help me?",qs:["What time does my flight leave on Monday, and what is the flight number?","I think I'm coming back to Seoul on Thursday. Is that right?","Can you tell me what I'm doing on Tuesday?"],m:["Your flight leaves at 8:30 a.m. on Monday, and the flight number is KE 701.","Actually, you are coming back on Wednesday, October 9th. Your flight departs Tokyo at 11 a.m.","Sure. On Tuesday, you have two events. First, at 10 a.m., you will give a product presentation at the Tokyo Convention Center. Then, at 6 p.m., you will have dinner with clients at the hotel restaurant."]},
+o:{q:"Which is more important for a team leader: good communication skills or professional knowledge? Give reasons and examples.",m:"I think good communication skills are more important for a team leader. First, a leader must share goals clearly with team members. If the leader cannot explain the plan, the team will be confused and make mistakes. Second, good communication helps solve conflicts. For example, my previous manager always listened to everyone's opinions in meetings, so our team worked together smoothly. Professional knowledge can be learned from experts on the team. Therefore, communication skills are more important."}},
+
+{r:["Attention, shoppers. The store will be closing in fifteen minutes. Please bring your final selections to the checkout counters at the front of the store. Customers who need help carrying large items, such as furniture, lamps, or rugs, should ask a staff member for assistance. We will open again tomorrow morning at ten o'clock. Thank you for shopping with us.",
+"This Saturday, the Greenwood Community Center will hold its annual summer festival. Visitors can enjoy live music, delicious local food, and fun games for children. The festival will take place in the park behind the center, and admission is free for everyone. In case of rain, all events will be moved indoors to the main hall. We hope to see you there."],
+p:[{bg:"#fff0c2",e:"🏗️ 🧱 🏗️/👷 🦺 👷‍♀️/🚧 🔨 🪜",k:["construction","workers","helmets","vests","hammer","ladder","crane","building"],m:"This picture was taken at a construction site. In the middle of the picture, two workers are wearing helmets and safety vests. One worker is holding a hammer, and the other is looking at a plan. On the right, there is a ladder. In the background, a large crane is building something. It looks like they are working hard."},
+{bg:"#fde3e3",e:"🕯️ 💡 🖼️/👨‍👩‍👦 🍝 🥤/🧑‍💼 📝 🪑",k:["restaurant","family","eating","pasta","waiter","order","table","drinks"],m:"This picture was taken in a restaurant. On the left, a family is sitting at a table and eating pasta. In the middle, a waiter is holding a notepad and taking an order. There are some drinks on the table. In the background, there are lights and pictures on the wall. The atmosphere looks warm and friendly."}],
+q:{t:"Imagine that a health magazine is doing research in your country. You have agreed to participate in a telephone interview about exercise.",qs:["What kind of exercise do you usually do, and how often?","Do you prefer to exercise in the morning or in the evening? Why?","Would you be interested in joining an exercise class at a community center? Why or why not?"],m:["I usually go walking or jogging, and I do it about three times a week.","I prefer to exercise in the evening, because I am too busy in the morning. Exercising after work also helps me relieve stress.","Yes, I would be interested in joining an exercise class at a community center. First, it is usually cheaper than a private gym. Second, an instructor can teach me the correct way to exercise. Also, I can meet my neighbors and stay motivated together."]},
+i:{h:"Riverside Hotel · Event Room Reservations · Saturday, July 20",rows:[["10:00–12:00","Garden Room — Book club meeting (20 people)"],["12:00–2:00","Lake Room — Retirement lunch, Lewis family (35 people)"],["2:00–4:00","Garden Room — Photography workshop (15 people)"],["3:00–5:00","Grand Hall — Wedding rehearsal (50 people)"],["6:00–10:00","Grand Hall — Wedding reception (120 people)"]],c:"Hi, this is the event manager. I'm on my way to the hotel, and I need to check this Saturday's reservations.",qs:["What is the first event on Saturday, and which room is it in?","The Lewis family's lunch is in the Grand Hall, right?","Can you tell me about all the events in the Grand Hall?"],m:["The first event is a book club meeting from 10 to 12 in the Garden Room.","No, the Lewis family's retirement lunch is in the Lake Room from 12 to 2, not the Grand Hall.","Sure. There are two events in the Grand Hall. First, there is a wedding rehearsal from 3 to 5 for 50 people. After that, there is a wedding reception from 6 to 10 p.m. for 120 people."]},
+o:{q:"Do you agree or disagree with the following statement? It is good for high school students to have a part-time job. Give reasons and examples.",m:"I agree that it is good for high school students to have a part-time job. First, they can learn the value of money. When students earn money by themselves, they spend it more carefully. Second, they can gain real work experience. For example, when I worked at a bakery as a student, I learned how to talk to customers politely and manage my time. These skills helped me a lot later in my career. However, students should not work too many hours. Overall, I think a part-time job is a good experience."}},
+
+{r:["Hello, this is Anna from Bright Smile Dental Clinic. I'm calling to remind you of your appointment tomorrow at three thirty. Please arrive ten minutes early to fill out a short form. If you need to change or cancel your appointment, please call us back before noon. Don't forget to bring your insurance card, your ID, and a list of any medicine you are taking.",
+"In local news, the Main Street Bridge will be closed for repairs starting next Monday. The work is expected to last about three weeks. During this time, drivers are advised to use Oak Avenue or River Road instead. City officials say the repairs will make the bridge safer and reduce traffic delays in the future. Updates will be posted on the city website."],
+p:[{bg:"#efe4f7",e:"📚 📚 📚/🧑 📖 👩‍🦱/🧒 🛒 🪑",k:["bookstore","shelves","books","reading","looking","child","sitting","quiet"],m:"This picture was taken in a bookstore. There are many books on the shelves in the background. In the middle, a man is reading a book while standing. Next to him, a woman with curly hair is looking for a book. On the left, a child is sitting on a chair. It looks like a quiet and calm place."},
+{bg:"#dcecfb",e:"✈️ 🪧 ✈️/🧳 👨‍👩‍👧 🛂/🧍 🎫 🧑‍✈️",k:["airport","line","luggage","family","counter","passports","ticket","airplanes"],m:"This picture was taken at an airport. In the middle, a family is standing in line with their luggage. On the right, a staff member is checking passports at the counter. In the foreground, a man is holding his ticket. Through the windows in the background, I can see airplanes. It looks like a busy travel day."}],
+q:{t:"Imagine that a city council is doing research in your area. You have agreed to participate in a telephone interview about public transportation.",qs:["What kind of public transportation do you use most often, and why?","How long does it take you to get to work or school by public transportation?","What would you suggest to improve public transportation in your city? Why?"],m:["I use the subway most often, because it is fast and it is never stuck in traffic.","It takes me about forty minutes to get to work by subway. I usually read the news on my phone during the ride.","I would suggest adding more buses during rush hour. In the morning, buses are so crowded that people often have to wait for the next one. If there were more buses, people could get to work on time and feel less stressed. Also, a real-time app for bus arrivals would be very helpful."]},
+i:{h:"Product Launch Planning Meeting · Wednesday, Nov 12 · Conference Room A",rows:[["9:00–9:20","Opening remarks — Director Helen Cho"],["9:20–10:00","Market research results — Tim Baker"],["10:00–10:40","Advertising plan: TV & online — Grace Lim"],["10:40–10:50","Break"],["10:50–11:30","Budget review — Tim Baker"],["11:30–12:00","Launch event schedule — POSTPONED to Friday"]],c:"Hi, this is Steve. I'll be joining the planning meeting on Wednesday, but I need some details about it.",qs:["Where will the meeting be held, and who will give the opening remarks?","I'm planning to leave at eleven thirty. I won't miss the launch event schedule, will I?","Could you tell me about the sessions that Tim Baker is leading?"],m:["The meeting will be held in Conference Room A, and Director Helen Cho will give the opening remarks.","Don't worry. The discussion about the launch event schedule has been postponed to Friday, so you won't miss it.","Sure. Tim Baker is leading two sessions. First, from 9:20 to 10, he will present the market research results. Then, from 10:50 to 11:30, he will lead the budget review."]},
+o:{q:"Would you prefer to work for a small company or a large company? Give reasons and examples.",m:"I would prefer to work for a small company. First, I can do many different kinds of tasks. In a small company, one employee often handles planning, design, and customer support, so I can grow my skills quickly. Second, my opinions are heard more easily. For example, at my current company, I suggested a new website design, and the CEO approved it right away. In a large company, that process might take months. That's why I prefer a small company."}},
+
+{r:["Welcome aboard the City Lights Night Tour. During the next ninety minutes, we will pass some of the most famous places in the city, including the old palace, the riverside market, and the national theater. Please stay seated while the bus is moving. At the end of the tour, we will stop at the observation tower, where you can enjoy a wonderful view of the city.",
+"Are you ready to get in shape this year? Join FitZone today and receive your first month for free. Our fitness center offers modern equipment, personal training, and group classes such as yoga, dance, and boxing. We are open twenty-four hours a day, so you can work out whenever it is convenient for you. Visit our website to sign up."],
+p:[{bg:"#d4f1f4",e:"☀️ 🌊 ⛵/🏖️ 🧒 🏐/🧴 🩴 🧑‍🦰",k:["beach","sea","sailboat","umbrella","child","playing","volleyball","sand"],m:"This picture was taken at a beach on a sunny day. In the background, there is the sea and a sailboat. In the middle, a child is playing near a beach umbrella. On the right, some people are playing volleyball. In the foreground, there are sandals and sunscreen on the sand. It looks like a perfect summer vacation."},
+{bg:"#eef0f3",e:"🖥️ 🗓️ 🪴/👩‍💼 📞 📄/☕ 🖊️ 🗄️",k:["office","desk","woman","phone","talking","documents","monitor","calendar"],m:"This picture was taken in an office. In the middle, a woman is sitting at her desk and talking on the phone. She is also looking at some documents. On the desk, there is a computer monitor, a coffee cup, and a pen. In the background, I can see a calendar on the wall and a plant. She looks busy."}],
+q:{t:"Imagine that a music company is doing research in your country. You have agreed to participate in a telephone interview about listening to music.",qs:["When do you usually listen to music, and what kind of music do you like?","Have you ever been to a live concert? Tell me about it.","Do you think it is better to buy music or to use a music streaming service? Why?"],m:["I usually listen to music when I commute, and I like pop and jazz music.","Yes, I have. Last year I went to a jazz concert in Seoul with my friend. The atmosphere was amazing, and the music sounded much better live.","I think it is better to use a music streaming service. First, I can listen to millions of songs for a low monthly price. Second, the service recommends new songs based on my taste, so I can discover new artists easily. For example, I found my favorite singer through a recommended playlist."]},
+i:{h:"Bella Cucina Cooking School · Spring Class Schedule",rows:[["Mon 6–8 PM","Italian Pasta Basics — Chef Marco — $40"],["Tue 6–8 PM","Healthy Salads — Chef Amy — $30"],["Wed 7–9 PM","Homemade Pizza — Chef Marco — $45"],["Thu 6–8 PM","Korean Home Cooking — Chef Jin — $35"],["Sat 10 AM–1 PM","Baking Bread — Chef Amy — $50 — FULL"]],c:"Hello, I'm interested in taking a cooking class at your school. Could you answer some questions?",qs:["What time does the Korean Home Cooking class start, and how much does it cost?","I'd like to sign up for the bread baking class on Saturday. Is that possible?","I love Italian food. Could you tell me about the classes taught by Chef Marco?"],m:["The Korean Home Cooking class starts at 6 p.m. on Thursday, and it costs 35 dollars.","I'm sorry, but the Baking Bread class on Saturday is already full. Maybe you could try another class.","Sure. Chef Marco teaches two classes. First, on Monday from 6 to 8 p.m., there is Italian Pasta Basics for 40 dollars. Second, on Wednesday from 7 to 9 p.m., there is Homemade Pizza for 45 dollars."]},
+o:{q:"Some people say that technology makes people less social. Do you agree or disagree? Give reasons and examples.",m:"I disagree that technology makes people less social. First, technology helps us stay in touch with people who live far away. For example, my brother lives abroad, but we make video calls every weekend, so we feel close. Second, social media and online communities help people meet others with the same interests. I joined an online language study group and made many new friends. Of course, using phones too much can be a problem, but overall, technology makes people more connected."}},
+
+{r:["Good evening, and welcome to the annual Business Excellence Awards. Tonight, we celebrate the hard work of companies that have shown creativity, leadership, and commitment to their communities. Our first award will be presented by Doctor Linda Park, the president of the National Business Association. Before we begin, please enjoy a short video about this year's winners.",
+"Attention, all employees. The parking lot on the east side of the building will be repainted this Thursday and Friday. During this time, please park in the visitor lot, on the west side, or at the public garage across the street. Employees who use the public garage will receive free parking passes from the front desk. We apologize for any inconvenience."],
+p:[{bg:"#e3f4e1",e:"🌳 🏙️ 🌳/🚴 🚴‍♀️ 🛴/🚦 🛣️ 🧍",k:["street","riding","bicycles","helmets","scooter","traffic","buildings","trees"],m:"This picture was taken on a city street. In the middle of the picture, two people are riding bicycles side by side. They are wearing helmets. Next to them, someone is riding a scooter. On the left, there is a traffic light. In the background, I can see trees and some tall buildings. It looks like a nice day for a ride."},
+{bg:"#fbe9d0",e:"🥐 🍞 🧁/👩‍🍳 🧾 🧑/🎂 🍪 🥖",k:["bakery","counter","apron","customer","paying","bread","cakes","cookies"],m:"This picture was taken in a bakery. Behind the counter, a woman wearing an apron is helping a customer. The customer is paying for some bread. In the front, there are many cakes and cookies in the display case. On the shelves in the background, there are croissants and loaves of bread. It looks delicious."}],
+q:{t:"Imagine that a travel company is doing research in your country. You have agreed to participate in a telephone interview about vacations.",qs:["When was your last vacation, and where did you go?","Do you prefer to plan a vacation by yourself or use a travel agency? Why?","What is the most important thing to consider when choosing a vacation place? Why?"],m:["My last vacation was this summer, and I went to Jeju Island with my family.","I prefer to plan a vacation by myself, because I can choose the places I really want to visit. It is also cheaper than using a travel agency.","I think the most important thing is safety. If a place is not safe, I can't relax and enjoy my trip. So I always check travel news and reviews before I choose a destination. For example, before I visited Vietnam, I read reviews about the area, and I felt comfortable the whole trip."]},
+i:{h:"Applicant Profile · Daniel Moore · Position: Marketing Manager",rows:[["Education","B.A. in Business — Seoul National University (2012)"],["","M.B.A. — University of Toronto (2016)"],["Experience","Marketing Assistant, Blue Ocean Media (2012–2014)"],["","Marketing Team Leader, Starline Foods (2016–present)"],["Skills","Fluent in English and Korean; data analysis"],["Certificate","Digital Marketing Certificate (2020)"]],c:"Hi, this is Anne from the HR department. I'm about to interview Daniel Moore, but I don't have his resume. Can you help me?",qs:["Where did Daniel get his bachelor's degree, and when did he graduate?","I heard he doesn't have any leadership experience. Is that right?","Can you tell me about his work experience?"],m:["He got his bachelor's degree in business from Seoul National University, and he graduated in 2012.","Actually, that's not right. He has been working as a marketing team leader at Starline Foods since 2016, so he has leadership experience.","Sure. He has two work experiences. First, he worked as a marketing assistant at Blue Ocean Media from 2012 to 2014. Then, since 2016, he has been working as a marketing team leader at Starline Foods."]},
+o:{q:"When a company needs a new manager, is it better to promote someone from inside the company or hire someone from outside? Give reasons and examples.",m:"I think it is better to promote someone from inside the company. First, internal employees already understand the company's culture and systems. They can start working as a manager right away without a long training period. Second, it motivates other employees. For example, when my coworker was promoted to team manager, everyone on our team worked harder because we saw a real chance for growth. For these reasons, I believe promoting from inside is better."}},
+
+{r:["Are you looking for a special place to have dinner? Visit Golden Spoon, the newest restaurant downtown. We serve fresh seafood, grilled steak, and vegetarian dishes made with local ingredients. Our private rooms are perfect for birthday parties, business dinners, and family gatherings. Make a reservation this month and receive a free dessert for your table.",
+"Attention, passengers waiting for the flight to London. Due to bad weather, your flight has been delayed by about two hours. The new departure time will be posted on the screens throughout the terminal. Meal coupons are available at the service desk near Gate fifteen. We are sorry for the delay and appreciate your understanding."],
+p:[{bg:"#e6e9fb",e:"📈 🖥️ 📊/👨‍💼 🗣️ 👩‍💼/💼 📑 🧑‍💻",k:["conference","presentation","screen","graphs","standing","listening","laptop","typing"],m:"This picture was taken in a conference room. In the center, a man is standing in front of a screen and giving a presentation. On the screen, there are some graphs. Several people are listening to him carefully. In the foreground, a man is typing on his laptop. It seems like they are discussing business results."},
+{bg:"#e7f0f6",e:"🌧️ 🚏 🌧️/☂️ 🧑‍💼 👵/🚌 🧍‍♀️ 🎒",k:["bus","stop","rainy","umbrella","waiting","arriving","backpack","woman"],m:"This picture was taken at a bus stop on a rainy day. In the middle, a man is holding an umbrella. Next to him, an elderly woman is waiting for the bus. On the left, a bus is arriving at the stop. A young woman with a backpack is standing behind them. Everyone looks like they are on their way to work."}],
+q:{t:"Imagine that a publishing company is doing research in your country. You have agreed to participate in a telephone interview about reading books.",qs:["How many books do you read in a year, and what kind of books do you enjoy?","Where do you usually get the books you read? Why?","Do you think reading e-books is better than reading paper books? Why or why not?"],m:["I read about ten books in a year, and I enjoy self-help books and novels.","I usually get books from an online bookstore, because the delivery is fast and the prices are cheaper.","I think paper books are better than e-books. First, reading on paper is easier on my eyes. When I read on a screen for a long time, my eyes get tired. Second, I remember the content better when I read a paper book. For example, I can write notes in the margin, which helps me study."]},
+i:{h:"Digital Marketing Seminar · Metro Business Center · Saturday, April 18",rows:[["9:30–10:00","Registration — Lobby"],["10:00–11:00","Social Media Trends — Kelly Johnson (Room 101)"],["11:00–12:00","Writing Effective Emails — Robert Han (Room 102)"],["12:00–1:00","Lunch — Cafeteria"],["1:00–2:00","Video Marketing for Small Businesses — Kelly Johnson (Room 101)"],["2:00–3:00","Measuring Online Success — Lucy Park (Room 102)"]],c:"Hi, I registered for the marketing seminar on Saturday. I'd like to confirm some details.",qs:["What time does the registration start, and where is it?","I heard the seminar ends at two o'clock. Is that right?","I'm interested in Kelly Johnson's sessions. Can you give me the details?"],m:["Registration starts at 9:30 in the lobby.","Actually, the seminar ends at 3 p.m. The last session, Measuring Online Success with Lucy Park, runs from 2 to 3.","Sure. Kelly Johnson is leading two sessions in Room 101. First, from 10 to 11, she will talk about social media trends. Then, from 1 to 2, she will lead a session on video marketing for small businesses."]},
+o:{q:"What are the advantages of living in a big city? Give specific reasons and examples.",m:"I think there are many advantages of living in a big city. First, there are more job opportunities. Many large companies and startups are located in big cities, so it is easier to find a good job. Second, public transportation is very convenient. For example, I live in Seoul, and I can go almost anywhere by subway without a car. In addition, there are many cultural activities like concerts and exhibitions. For these reasons, living in a big city has many advantages."}},
+
+{r:["Good morning, this is your traffic update. Traffic is moving slowly on Highway One this morning because of a minor accident near the airport exit. If you are heading downtown, we recommend taking the subway, the express bus, or the coastal road. The accident should be cleared within an hour. Stay tuned for more updates on traffic, weather, and local news.",
+"In this month's company newsletter, we are happy to introduce our new employees in the sales, design, and accounting departments. We also want to thank everyone who volunteered at the charity event last weekend. Together, we raised more than five thousand dollars for the local children's hospital. Don't forget to submit your photos for next month's issue."],
+p:[{bg:"#e6f5d8",e:"🌳 🌸 🌳/👵 🌱 👨‍🌾/🪣 🧤 🌻",k:["garden","planting","flowers","elderly","hat","plant","bucket","gloves"],m:"This picture was taken in a garden. In the middle, an elderly woman is planting some flowers. Next to her, a man is wearing a hat and holding a small plant. In the foreground, there is a bucket and a pair of gloves on the ground. In the background, there are trees with pink flowers. It looks like a peaceful spring day."},
+{bg:"#f6e6ef",e:"👗 👔 🧥/🧍‍♀️ 🪞 🧑‍💼/👠 🛍️ 💳",k:["clothing","store","clothes","racks","mirror","clerk","shoes","bag"],m:"This picture was taken in a clothing store. In the background, there are many clothes hanging on the racks. In the middle, a woman is looking at herself in the mirror. Next to her, a store clerk is giving her some advice. In the foreground, there are shoes and a shopping bag. It seems like she is choosing a new outfit."}],
+q:{t:"Imagine that a food magazine is doing research in your country. You have agreed to participate in a telephone interview about cooking at home.",qs:["How often do you cook at home, and what do you usually make?","Where did you learn how to cook? Tell me about it.","Do you think people today cook at home less than before? Why?"],m:["I cook at home about four times a week, and I usually make simple Korean dishes like kimchi stew.","I learned how to cook from my mother. When I was young, I often helped her in the kitchen, and she taught me her recipes.","Yes, I think people today cook at home less than before. First, people are busier with work, so they don't have time to cook. Second, food delivery apps make it very easy to order meals. For example, many of my coworkers order delivery food almost every night. That's why people cook less these days."]},
+i:{h:"Daily Planner · Chris Evans, Branch Manager · Monday, Sept 14",rows:[["8:30–9:00","Check emails"],["9:00–10:00","Weekly team meeting — Room 3"],["10:30–11:30","Call with supplier, Green Paper Co."],["12:00–1:00","Lunch with new interns — Cafeteria"],["1:30–2:00","Sign contracts — Office"],["2:00–3:00","Interview: sales position — Room 5 — CANCELED"],["3:30–5:00","Review quarterly report — Office"]],c:"Hi, this is Chris. I'm on my way to the office now, and I'd like to check my schedule for today.",qs:["What time is the weekly team meeting, and where is it?","I have an interview at two o'clock this afternoon, right?","What do I have scheduled after lunch?"],m:["The weekly team meeting is from 9 to 10 a.m. in Room 3.","Actually, the interview at 2 o'clock for the sales position has been canceled, so you don't need to go to Room 5.","After lunch, you have two things. First, from 1:30 to 2, you will sign contracts in your office. Then, from 3:30 to 5, you will review the quarterly report. Remember that the 2 o'clock interview was canceled."]},
+o:{q:"Do you agree or disagree with the following statement? Schools should teach students how to manage money. Give reasons and examples.",m:"I agree that schools should teach students how to manage money. First, money management is a skill everyone needs in real life. Many young people get credit cards without knowing how to make a budget, and they end up in debt. Second, learning early creates good habits. For example, when I was in middle school, my teacher taught us how to keep a spending diary, and I still save part of my salary every month. For these reasons, I believe schools should teach money management."}}
+];
+
+/* ───────── 문항 메타 ───────── */
+const QM=q=>q<2?{type:"read",ko:"지문 읽기",en:"Read a text aloud",prep:45,resp:45,max:3,minW:0}
+ :q<4?{type:"pic",ko:"사진 묘사",en:"Describe a picture",prep:45,resp:30,max:3,minW:45}
+ :q<7?{type:"resp",ko:"질문에 답하기",en:"Respond to questions",prep:3,resp:q===6?30:15,max:3,minW:q===6?50:22}
+ :q<10?{type:"info",ko:"정보 보고 답하기",en:"Respond using information",prep:3,resp:q===9?30:15,max:3,minW:q===9?45:16}
+ :{type:"op",ko:"의견 제시",en:"Express an opinion",prep:45,resp:60,max:5,minW:100};
+const DIR={read:"Read the text on the screen aloud. You have 45 seconds to prepare, then 45 seconds to read it aloud.",
+pic:"Describe the picture in as much detail as you can. 45 seconds to prepare, 30 seconds to speak.",
+resp:"Answer three questions. After each question you have 3 seconds to prepare. Questions 5 and 6: 15 seconds. Question 7: 30 seconds.",
+info:"Answer three questions using the information provided. You have 45 seconds to read it first. 3 seconds to prepare; 15 seconds for Questions 8 and 9, 30 seconds for Question 10. Question 10 is played twice.",
+op:"Give your opinion on the topic. Say as much as you can. 45 seconds to prepare, 60 seconds to speak."};
+
+/* ───────── 노하우 ───────── */
+const TIPS=[
+{t:"전체 전략",li:["<b>침묵이 가장 큰 감점</b>. 시간이 남으면 이유·예시를 한 문장 더 붙이세요. 틀려도 멈추지 말고 자기정정 후 계속.","<b>140(IH)의 열쇠는 11번</b>. 1~10번은 0~3점, 11번만 0~5점이라 11번 템플릿을 가장 먼저 완성하세요.","<b>쉬운 영어로 정확하게</b>. 어려운 단어보다 아는 표현을 또박또박. 문장 끝은 내려서 확실히 끝내기.","<b>연습 루틴</b>: 모의고사 1회 → 결과에서 가장 낮은 유형 1개 → 문항별 연습으로 3번 반복."]},
+{t:"1-2 지문 읽기",li:["준비 45초에 <b>입 모양까지 소리 내어 1회 리허설</b>.","나열 <b>A, B, and C</b>는 ↗ ↗ ↘ 억양.","고유명사·숫자는 미리 확인하고 <b>천천히, 정확하게</b>.","쉼표·마침표에서 끊어 읽기. 너무 빠르면 발음이 뭉개져요. 45초면 충분합니다."],tm:""},
+{t:"3-4 사진 묘사",li:["순서: <b>장소 → 중심 인물(동작) → 주변 → 배경 → 느낌</b>.","동작은 <b>현재진행형</b> (is holding / are sitting).","위치 표현: in the middle, on the left/right, next to, in the background/foreground.","모르는 물건은 피하고 아는 것만 크게 말하기."],tm:"<em>This picture was taken</em> in a ___. <em>In the middle of the picture,</em> a ___ is ___ing. <em>Next to</em> him/her, ___. <em>In the background,</em> I can see ___. <em>Overall, it looks like</em> ___."},
+{t:"5-7 질문 답하기",li:["<b>질문의 단어를 그대로 받아</b> 첫 문장을 시작하면 3초 준비로도 충분.","15초 = <b>답 + 이유 1문장</b>. 질문이 두 개면 두 개 모두 답하기.","30초(7번) = <b>의견 → 이유 2개 → 짧은 예시</b>.","When/How often 질문은 숫자와 함께 구체적으로 (about three times a week)."],tm:"Q: How often do you ~? → <em>I ~ about</em> twice a week, <em>and I usually</em> ~ with ___.<br>7번: <em>I think</em> ___. <em>First,</em> ___. <em>Second,</em> ___. <em>For example,</em> ___."},
+{t:"8-10 정보 답하기",li:["읽기 45초 동안 <b>제목·날짜·장소 → 취소/변경/연기 표시</b> 먼저 찾기.","9번은 대부분 <b>잘못된 정보 정정</b>: Actually, ~ / I'm sorry, but ~.","10번은 <b>항목 개수부터</b>: There are two sessions. First, ~ Then, ~.","시간은 <b>from A to B</b>, 사람은 <b>led by / given by</b>. 10번은 두 번 들려주니 침착하게."],tm:"9번: <em>Actually,</em> that's not right. ___ <em>has been canceled / was moved to</em> ___.<br>10번: <em>There are two</em> ___. <em>First, from</em> ___ <em>to</em> ___, ___. <em>Then,</em> ___."},
+{t:"11 의견 제시",li:["<b>쉬운 쪽 입장</b>을 고르세요. 진짜 내 생각보다 말할 거리가 많은 쪽.","구조: <b>결론 → 이유1 + 예시 → 이유2 → 결론 반복</b>.","예시는 내 경험(For example, at my company ~)이 가장 쉽고 자연스러움.","60초를 채우는 게 목표. 마지막 10초는 결론 문장으로 마무리."],tm:"<em>I agree that</em> ___. <em>First,</em> ___. <em>For example,</em> ___. <em>Second,</em> ___. <em>For these reasons, I believe</em> ___."},
+{t:"발음·유창성",li:["um, uh 대신 <b>Well, let me think.</b> / <b>That's a good question.</b>","문장을 짧게 끊어 말하면 문법 실수가 줄어요.","3인칭 단수 -s, 과거형 -ed 소리를 끝까지.","결과 화면의 <b>WPM(분당 단어 수)</b> 100~140이 안정 구간이에요 [추측: 연습용 기준]."]}
+];
+
+/* ───────── 유틸 ───────── */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+let LS=null;try{LS=window.localStorage;LS.getItem("x")}catch(e){LS=null}
+const load=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{LS&&LS.setItem(k,JSON.stringify(v))}catch(e){}};
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+
+/* ───────── 오디오 ───────── */
+let AC=null,TTS=null;
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+ try{if(!TTS&&"speechSynthesis" in window){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+function beep(){try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.25,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.4);o.start();o.stop(AC.currentTime+.4)}catch(e){}}
+async function say(text){const b=$("#sayBox");b.hidden=false;
+ try{ if(TTS){await TTS.speak(text,{language:"en",rate:.95})}
+ else if("speechSynthesis" in window){await new Promise(res=>{let d=false;const f=()=>{if(!d){d=true;res()}};const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/en[-_]US/i.test(v.lang));if(v)u.voice=v;u.onend=f;u.onerror=f;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(f,text.split(" ").length*480+2500)})}
+ else await wait(1500)}catch(e){}
+ b.hidden=true}
+function hush(){try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ───────── 음성인식 ───────── */
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const Mic={kind:"keyboard",d:null,N:null,rec:null,want:false,on:false,sink:null,pel:null,btn:null,
+ init(){this.N=window.SpeechRecognition||window.webkitSpeechRecognition||null;this.kind=this.N?"native":"keyboard";this.ui();
+  if(window.claude&&typeof window.claude.use==="function"){
+   window.claude.use("dictation").then(d=>{if(!d)return;this.d=d;this.kind="claude";
+    d.onPartial(({text})=>this.part(text));d.onFinal(({text})=>this.fin(text));
+    d.onState(({state})=>{this.on=state==="listening";this.ui()});this.ui()}).catch(()=>{});
+   window.claude.use("tts").then(t=>{if(t)TTS=t}).catch(()=>{});}},
+ bind(sink,pel,btn){if(this.sink!==sink)this.stop();this.sink=sink;this.pel=pel;this.btn=btn},
+ toggle(){this.on||this.want?this.stop():this.start()},
+ start(){hush();
+  if(this.kind==="claude"){this.d.start().catch(e=>{this.on=false;this.ui();this.note(e&&e.code==="not_granted"?"마이크 권한이 거부됐어요. 키보드 받아쓰기로 입력해 주세요.":"받아쓰기를 시작하지 못했어요. 다시 탭해 보세요.")});return}
+  if(this.kind==="native"&&!this.blocked){this.want=true;this.boot();this.ui();return}
+  if(this.blocked){this.sink&&this.sink.focus();toast("입력칸이 열렸어요. 키보드를 영어로 바꾸고 🎤 받아쓰기로 말하세요.");return}
+  document.querySelectorAll(".kbHint").forEach(e=>e.hidden=false);this.note("입력칸을 누르고 키보드를 영어로 바꾼 뒤 🎤 받아쓰기로 말해 주세요.");this.sink&&this.sink.focus()},
+ boot(){const r=new this.N();this.rec=r;r.lang="en-US";r.interimResults=true;r.continuous=!/Android/i.test(navigator.userAgent);
+  r.onstart=()=>{this.on=true;this.t0=Date.now();this.got=false;this.ui()};
+  r.onresult=e=>{this.got=true;this.fails=0;let it="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)this.fin(x[0].transcript);else it+=x[0].transcript}this.part(it)};
+  r.onerror=e=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(e.error)){this.want=false;this.note("이 화면에서는 마이크를 쓸 수 없어요. 키보드 받아쓰기를 쓰거나 휴대폰 브라우저에서 열어 주세요.");this.markBlocked()}};
+  r.onend=()=>{this.part("");
+   if(this.want&&this.rec===r){
+    const quick=!this.got&&Date.now()-(this.t0||0)<2500;this.fails=quick?(this.fails||0)+1:0;
+    if(ENV.framed||this.fails>=2){this.want=false;this.on=false;this.ui();
+     if(this.fails>=2){this.markBlocked();toast("마이크 허용이 유지되지 않아요. 키보드 받아쓰기로 바꿨어요.")}
+     else if(!this.got)toast("다시 말하려면 마이크 버튼을 한 번 더 누르세요.");return}
+    try{r.start()}catch(x){this.want=false;this.on=false;this.ui()}}
+   else{this.on=false;this.ui()}};
+  try{r.start()}catch(e){this.want=false;this.note("음성인식을 시작하지 못했어요.")}},
+ stop(){this.want=false;if(this.kind==="claude"&&this.d&&this.on){this.d.stop().catch(()=>{})}if(this.rec){try{this.rec.stop()}catch(e){}}this.part("");this.ui()},
+ part(t){if(this.pel)this.pel.textContent=t||""},
+ fin(t){t=(t||"").trim();if(!t||!this.sink)return;const v=this.sink.value;this.sink.value=(v&&!/\s$/.test(v)?v+" ":v)+t;this.sink.dispatchEvent(new Event("input"));this.part("")},
+ blocked:false,markBlocked(){this.blocked=true;document.querySelectorAll(".kbHint").forEach(e=>e.hidden=false);this.ui()},
+ note(m){toast(m)},
+ ui(){const on=this.on||this.want;document.querySelectorAll(".mic").forEach(b=>b.classList.toggle("on",on&&b===this.btn));
+  $("#chkState").textContent=on&&this.btn===$("#chkMic")?"듣는 중… 영어로 말하세요":"탭해서 말하기";
+  if(S.active){$("#micState").textContent=on&&this.btn===$("#micBtn")?"듣는 중… 계속 말하세요":(S.phase==="resp"?"탭해서 말하기 시작":"답변 시간에 탭해서 말하기")}
+  const dot=$("#engDot"),tx=$("#engTxt");
+  if(this.kind==="claude"){dot.className="dot ok";tx.textContent="Claude 받아쓰기 사용 가능 (영어 인식)"}
+  else if(this.kind==="native"&&!this.blocked){dot.className="dot ok";tx.textContent="브라우저 음성인식 사용 가능 (en-US) · 버튼을 눌러 테스트하세요"}
+  else{dot.className="dot warn";tx.textContent=this.blocked?"이 화면에서 마이크가 차단됨 → 키보드 받아쓰기 사용":"음성인식 미지원 브라우저 → 키보드 받아쓰기 사용"}}
+};
+
+/* ───────── 채점 ───────── */
+const NUM={zero:0,oh:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function toks(s){const a=String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/(\d),(\d)/g,"$1$2").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean);
+ const out=[];let lastTens=false;
+ for(const w of a){const isN=w in NUM&&w!=="oh";const v=isN?String(NUM[w]):w;
+  if(lastTens&&isN&&NUM[w]>0&&NUM[w]<10){out[out.length-1]=String(+out[out.length-1]+NUM[w]);lastTens=false;continue}
+  out.push(v);lastTens=isN&&NUM[w]>=20&&NUM[w]%10===0}
+ return out}
+function lcs(a,b){const n=a.length,m=b.length,D=Array.from({length:n+1},()=>new Uint16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=a[i]===b[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ const ma=new Array(n).fill(false),mb=new Array(m).fill(false);let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){ma[i]=mb[j]=true;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+ return{ma,mb}}
+function readDiff(ref,hyp){const units=ref.split(/\s+/).map(d=>({d,t:toks(d)}));const rt=[],own=[];
+ units.forEach((u,k)=>u.t.forEach(t=>{rt.push(t);own.push(k)}));
+ const ht=toks(hyp),{ma,mb}=lcs(rt,ht);const okU=units.map(u=>u.t.length?true:null);
+ rt.forEach((t,i)=>{if(!ma[i])okU[own[i]]=false});
+ const total=okU.filter(x=>x!==null).length,good=okU.filter(x=>x===true).length;
+ const extra=ht.filter((t,i)=>!mb[i]);
+ const html=units.map((u,k)=>okU[k]===false?`<span class="miss">${esc(u.d)}</span>`:`<span class="ok">${esc(u.d)}</span>`).join(" ");
+ return{acc:total?good/total:0,good,total,extra,html,miss:units.filter((u,k)=>okU[k]===false).map(u=>u.d)}}
+const STOP=new Set("a an the and or but so to of in on at for with from by is are was were be been am i you he she it we they my your his her its our their me him them this that these there here have has had do does did will would can could should may might not no yes very also just about as if then than when what which who how why because all some any more most other such into over after before up out only own same too s t don't i'm it's that's let's get go".split(" "));
+function keyWords(model){const seen=new Set(),out=[];for(const w of toks(model)){if(STOP.has(w)||w.length<3&&!/^\d+$/.test(w)||seen.has(w))continue;seen.add(w);out.push(w)}return out.slice(0,16)}
+const stem=w=>w.length>5?w.slice(0,5):w;
+const FILL=/\b(um+|uh+|erm|hmm|you know|like,)\b/gi;
+const CHK={
+ pic:[[/this (picture|photo) (was|is) taken|this is a (picture|photo)|in this (picture|photo)/i,"장소 오프닝 (This picture was taken in ~)"],[/in the (middle|center|centre|background|foreground)|on the (left|right)|next to|behind|in front of/i,"위치 표현"],[/\b(is|are)\s+\w+ing\b/i,"현재진행형 동작"],[/(it (seems|looks)|looks like|overall|i think)/i,"느낌·마무리 문장"]],
+ resp:[[/\b(because|since|that's why|so|that is why)\b/i,"이유 제시"],[/^\s*(i|my|yes|no|the|it|there|actually|well)\b/i,"질문에 바로 답하는 첫 문장"]],
+ resp7:[[/\b(i think|in my opinion|i believe|i would|i prefer|yes|no)\b/i,"의견 먼저"],[/\b(first|one reason|because)\b/i,"이유 1"],[/\b(second|also|another|in addition)\b/i,"이유 2"],[/\b(for example|for instance|in my case|last)\b/i,"예시"]],
+ info:[[/(\d|o'?clock|a\.?m|p\.?m|noon)/i,"시간·숫자 정보"]],
+ info9:[[/\b(actually|sorry|unfortunately|not|no,|canceled|cancelled|postponed|full)\b/i,"정정·안내 표현"],[/(\d|o'?clock|a\.?m|p\.?m)/i,"정확한 정보 근거"]],
+ info10:[[/\b(two|three|there (are|is))\b/i,"항목 개수 먼저"],[/\b(first|then|second|after that|also)\b/i,"순서대로 나열"],[/(\d|o'?clock|a\.?m|p\.?m)/i,"시간 정보"]],
+ op:[[/\b(i (strongly )?(agree|disagree|think|believe|prefer|would prefer)|in my opinion)\b/i,"입장 명확히"],[/\b(first|firstly|one reason|to begin)\b/i,"이유 1"],[/\b(second|secondly|also|another reason|in addition)\b/i,"이유 2"],[/\b(for example|for instance|in my case|when i)\b/i,"구체적 예시"],[/\b(for these reasons|that's why|therefore|in conclusion|overall|so i (think|believe))\b/i,"결론 마무리"]]};
+function modelOf(T,q){const m=QM(q);return m.type==="read"?T.r[q]:m.type==="pic"?T.p[q-2].m:m.type==="resp"?T.q.m[q-4]:m.type==="info"?T.i.m[q-7]:T.o.m}
+function analyze(t,q,text,sec){const T=TESTS[t],m=QM(q),words=toks(text).length,wpm=sec>0?Math.round(words/sec*60):0,fill=(text.match(FILL)||[]).length;
+ const r={q,max:m.max,words,wpm,fill,text,type:m.type};
+ if(m.type==="read"){const d=readDiff(T.r[q],text);r.acc=d.acc;r.diff=d;r.score=words<3?0:d.acc>=.95?3:d.acc>=.85?2.5:d.acc>=.7?2:d.acc>=.45?1:.5;return r}
+ const set=toks(text).map(stem),has=w=>set.includes(stem(w));
+ const keys=m.type==="pic"?T.p[q-2].k:keyWords(modelOf(T,q));
+ r.used=keys.filter(has);r.miss=keys.filter(k=>!has(k));
+ const list=m.type==="pic"?CHK.pic:m.type==="resp"?(q===6?CHK.resp7:CHK.resp):m.type==="info"?(q===7?CHK.info:q===8?CHK.info9:CHK.info10):CHK.op;
+ r.checks=list.map(([re,l])=>({l,ok:re.test(text)}));
+ const lenR=Math.min(1,words/m.minW),stR=r.checks.filter(c=>c.ok).length/r.checks.length,kR=Math.min(1,r.used.length/Math.max(3,keys.length*.4));
+ let s=(.45*lenR+.35*stR+.2*kR)*m.max-(fill>3?.5:0);r.score=words<3?0:Math.max(.5,Math.round(s*2)/2);return r}
+
+/* ───────── 상태 ───────── */
+const S={t:0,mode:"exam",q:0,run:0,active:false,phase:"",skip:false,res:[],spoke:0};
+const ta=$("#ansTxt"),pel=$("#partial"),resEl=$("#result");
+
+/* ───────── 홈 렌더 ───────── */
+function renderTips(i){$("#tipTabs").innerHTML=TIPS.map((x,k)=>`<button role="tab" aria-selected="${k===i}" data-k="${k}">${x.t}</button>`).join("");
+ const x=TIPS[i];$("#tipBody").innerHTML=`<ul class="tip">${x.li.map(l=>`<li>${l}</li>`).join("")}</ul>${x.tm?`<div class="tmpl">${x.tm}</div>`:""}`}
+$("#tipTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)renderTips(+b.dataset.k)});
+function renderTests(){$("#tests").innerHTML=TESTS.map((_,k)=>`<button aria-pressed="${k===S.t}" data-t="${k}">${k+1}회</button>`).join("");
+ $("#qgrid").innerHTML=Array.from({length:11},(_,q)=>`<button data-q="${q}">Q${q+1}<small>${QM(q).ko}</small></button>`).join("")}
+$("#tests").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.t=+b.dataset.t;save("tsk_t",S.t);renderTests()});
+$("#qgrid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;unlock();begin("practice",+b.dataset.q)});
+$("#startExam").addEventListener("click",()=>{unlock();begin("exam",0)});
+function renderHist(){const h=load("tsk_hist",[]),types=[["read","지문 읽기"],["pic","사진 묘사"],["resp","질문 답하기"],["info","정보 답하기"],["op","의견 제시"]];
+ $("#bars").innerHTML=types.map(([k,l])=>{const a=h.filter(x=>x.ty===k);const p=a.length?Math.round(a.reduce((s,x)=>s+x.s/x.m,0)/a.length*100):0;return`<div class="bar"><span>${l}</span><div class="track"><i style="width:${p}%"></i></div><span>${a.length?p+"%":"–"}</span></div>`}).join("");
+ $("#hist").innerHTML=h.slice(-8).reverse().map(x=>`<li><span>${esc(x.d)} · ${x.t+1}회 Q${x.q+1}</span><b>${x.s}/${x.m}</b></li>`).join("")||`<li class="mut">아직 기록이 없어요. 첫 연습을 시작해 보세요.</li>`}
+$("#histClr").addEventListener("click",()=>{save("tsk_hist",[]);renderHist();toast("기록을 지웠어요")});
+function pushHist(r){const h=load("tsk_hist",[]);const n=new Date();h.push({d:`${n.getMonth()+1}/${n.getDate()} ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`,t:S.t,q:r.q,s:r.score,m:r.max,ty:r.type});save("tsk_hist",h.slice(-300))}
+
+/* ───────── 시험 화면 ───────── */
+function scene(p){return`<div class="scene" style="--sb:${p.bg}" role="img" aria-label="사진 묘사 문제 장면">${p.e.split("/").map(r=>`<div>${r.split(" ").map(x=>`<span>${x}</span>`).join("")}</div>`).join("")}</div>`}
+function stage(q,showQ){const T=TESTS[S.t],m=QM(q);let h="";
+ if(m.type==="read")h=`<div class="passage">${esc(T.r[q])}</div>`;
+ else if(m.type==="pic"){const p=T.p[q-2];h=scene(p)+`<details class="dir"><summary style="font-size:14px;min-height:36px">장면 힌트 (단어)</summary>${p.k.map(esc).join(" · ")}</details>`}
+ else if(m.type==="resp")h=`<div class="qbox"><div class="topic">${esc(T.q.t)}</div>${showQ?`<div class="q">Q${q+1}. ${esc(T.q.qs[q-4])}</div>`:""}</div>`;
+ else if(m.type==="info"){h=`<table class="info"><caption>${esc(T.i.h)}</caption>${T.i.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`;
+  if(showQ)h+=`<details class="dir"><summary style="font-size:14px;min-height:36px">질문 텍스트 보기 (실제 시험은 음성만)</summary>Q${q+1}. ${esc(T.i.qs[q-7])}</details>`}
+ else h=`<div class="qbox"><div class="q" style="margin:0">${esc(T.o.q)}</div></div>`;
+ $("#stage").innerHTML=h}
+function setPhase(kind,label,sec,left){S.phase=kind;$("#plabel").textContent=label;$("#ptime").textContent=sec?fmt(left):"–";
+ $("#pbar").style.width=sec?((sec-left)/sec*100)+"%":"0%";$("#timer").classList.toggle("resp",kind==="resp");
+ $("#ansBox").classList.toggle("dim",kind!=="resp"&&kind!=="done");
+ $("#skip").textContent=kind==="resp"?"답변 완료 ▶":"건너뛰기 ▶";Mic.ui()}
+function phase(id,kind,label,sec){return new Promise(res=>{S.skip=false;const t0=Date.now();setPhase(kind,label,sec,sec);
+ const h=setInterval(()=>{if(id!==S.run){clearInterval(h);res(true);return}
+  const el=(Date.now()-t0)/1000,left=Math.max(0,Math.ceil(sec-el));$("#ptime").textContent=fmt(left);$("#pbar").style.width=Math.min(100,el/sec*100)+"%";
+  if(kind==="resp")S.spoke=el;
+  if(el>=sec||S.skip){clearInterval(h);res(false)}},150)})}
+function begin(mode,q){S.mode=mode;S.active=true;S.res=[];$("#home").hidden=true;$("#exam").hidden=false;window.scrollTo(0,0);
+ Mic.bind(ta,pel,$("#micBtn"));runQ(q)}
+async function runQ(q){const id=++S.run,alive=()=>id===S.run,T=TESTS[S.t],m=QM(q);S.q=q;
+ Mic.stop();ta.value="";pel.textContent="";resEl.innerHTML="";updWC();koCheck();window.scrollTo(0,0);
+ $("#qno").textContent=`Q${q+1} / 11`;$("#pname").textContent=`${S.t+1}회 · ${m.en} · ${m.ko}`;$("#dir").textContent=DIR[m.type];
+ stage(q,m.type==="resp"?false:true);setPhase("wait","준비 중",0,0);
+ if(m.type==="resp"&&(q===4||S.mode==="practice")){setPhase("listen","안내 듣기",0,0);await say(T.q.t);if(!alive())return}
+ if(m.type==="info"&&(q===7||S.mode==="practice")){stage(q,false);if(await phase(id,"read","정보 읽기",45))return;setPhase("listen","안내 듣기",0,0);await say(T.i.c);if(!alive())return}
+ if(m.type==="resp"||m.type==="info"){const qt=m.type==="resp"?T.q.qs[q-4]:T.i.qs[q-7];stage(q,true);setPhase("listen","질문 듣기",0,0);await say(qt);if(!alive())return;if(q===9){await wait(500);await say(qt);if(!alive())return}}
+ if(await phase(id,"prep","준비 시간",m.prep))return;
+ beep();S.spoke=0;
+ if(Mic.kind==="native"&&!Mic.blocked&&!ENV.framed){Mic.bind(ta,pel,$("#micBtn"));Mic.start()}
+ if(await phase(id,"resp","답변 시간",m.resp)){Mic.stop();return}
+ Mic.stop();setPhase("done","채점 중",0,0);await wait(800);if(!alive())return;
+ const r=analyze(S.t,q,ta.value.trim(),Math.max(1,S.spoke));S.res[q]=r;pushHist(r);
+ if(S.mode==="exam"){if(q<10){toast(`Q${q+1} 저장됨 · 다음 문항으로`);await wait(1000);if(alive())runQ(q+1)}else review()}
+ else{setPhase("done","결과",0,0);resEl.innerHTML=resultHTML(r,true);resEl.scrollIntoView({behavior:"smooth",block:"start"})}}
+function resultHTML(r,practice){const T=TESTS[S.t],q=r.q;let b="";
+ if(r.type==="read"){b=`<div class="mx"><div><b>${Math.round(r.acc*100)}%</b><span>정확도</span></div><div><b>${r.diff.good}/${r.diff.total}</b><span>맞은 단어</span></div><div><b>${r.wpm}</b><span>WPM</span></div></div>
+  <p class="sm mut" style="margin:12px 0 0">초록 = 정확히 읽음 · <span style="color:var(--red)">빨강 취소선</span> = 빠뜨렸거나 다르게 인식된 단어</p><div class="diff">${r.diff.html}</div>
+  ${r.diff.extra.length?`<p class="sm" style="margin-top:8px">추가로 인식된 단어: <span class="diff"><span class="ex">${r.diff.extra.map(esc).join("</span> <span class=\"ex\">")}</span></span></p>`:""}
+  ${r.diff.miss.length?`<p class="sm mut">다시 연습할 단어: ${r.diff.miss.map(esc).join(", ")}</p>`:""}`}
+ else{b=`<div class="mx"><div><b>${r.words}</b><span>단어 (목표 ${QM(q).minW}+)</span></div><div><b>${r.wpm}</b><span>WPM</span></div><div><b>${r.fill}</b><span>um/uh</span></div></div>
+  <h3 style="font-size:15px;margin-top:14px">구조 체크</h3><div class="chips">${r.checks.map(c=>`<span class="chip ${c.ok?"ok":"no"}">${c.ok?"✓":"✗"} ${esc(c.l)}</span>`).join("")}</div>
+  <h3 style="font-size:15px;margin-top:14px">${r.type==="pic"?"장면 핵심어":"모범답안 핵심어"} 사용</h3><div class="chips">${r.used.map(w=>`<span class="chip ok">${esc(w)}</span>`).join("")}${r.miss.map(w=>`<span class="chip">${esc(w)}</span>`).join("")}</div>`}
+ const tr=r.text?esc(r.text):"<span class='mut'>(입력된 답변 없음)</span>";
+ return`<div class="res"><div class="row" style="justify-content:space-between"><div class="score"><b>${r.score}</b><span class="mut">/ ${r.max} 자동 추정</span></div><span class="sm mut">Q${q+1} · ${QM(q).ko}</span></div>${b}
+ <h3 style="font-size:15px;margin-top:14px">내 답변 (인식 텍스트)</h3><p style="margin:6px 0 0">${tr}</p>
+ <details class="model"><summary style="font-size:15px;min-height:36px">모범 답안 보기</summary>${esc(modelOf(T,q))}<div class="row" style="margin-top:8px"><button class="sm" data-say="${q}">모범 답안 듣기</button></div></details>
+ <p class="sm mut" style="margin:10px 0 0">점수는 연습용 자동 추정치예요. 실제 ETS 채점(발음·억양·문법 포함)과 다를 수 있어요.</p>
+ ${practice?`<div class="row" style="margin-top:12px"><button data-act="rescore">텍스트 고쳐서 다시 채점</button><button data-act="retry">다시 하기</button>${q<10?`<button class="pri" data-act="next">다음 문항 ▶</button>`:""}</div>`:`<div class="row" style="margin-top:12px"><button data-act="practice" data-q="${q}">이 문항 다시 연습</button></div>`}</div>`}
+function review(){S.run++;setPhase("done","시험 종료",0,0);const tot=S.res.reduce((s,r)=>s+(r?r.score:0),0);
+ $("#qno").textContent="결과";$("#pname").textContent=`${S.t+1}회 실전 모의고사`;$("#dir").textContent="문항별 결과를 펼쳐서 틀린 부분과 모범답안을 확인하세요.";$("#stage").innerHTML="";$("#ansBox").hidden=true;
+ resEl.innerHTML=`<div class="res rv"><div class="score"><b>${tot}</b><span class="mut">/ 35 원점수 (자동 추정)</span></div>
+ <p class="sm mut" style="margin:8px 0 0">1~10번 각 3점 + 11번 5점 기준. 200점 환산은 ETS 비공개 기준이라 표시하지 않아요.</p>
+ <div class="bars" style="margin-top:12px">${S.res.map((r,q)=>`<div class="bar"><span>Q${q+1} ${QM(q).ko}</span><div class="track"><i style="width:${r?r.score/r.max*100:0}%"></i></div><span>${r?r.score:0}/${QM(q).max}</span></div>`).join("")}</div></div>
+ ${S.res.map(r=>r?`<details class="card"><summary style="font-size:16px">Q${r.q+1} · ${QM(r.q).ko} — ${r.score}/${r.max}</summary>${resultHTML(r,false)}</details>`:"").join("")}`;window.scrollTo(0,0)}
+resEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.say){say(modelOf(TESTS[S.t],+b.dataset.say));return}
+ const a=b.dataset.act,q=S.q;
+ if(a==="rescore"){const r=analyze(S.t,q,ta.value.trim(),Math.max(1,S.spoke));resEl.innerHTML=resultHTML(r,true);toast("다시 채점했어요")}
+ else if(a==="retry")runQ(q);else if(a==="next")runQ(q+1);
+ else if(a==="practice"){S.mode="practice";$("#ansBox").hidden=false;runQ(+b.dataset.q)}});
+function updWC(){$("#wc").textContent=toks(ta.value).length+" words"}
+ta.addEventListener("input",()=>{updWC();koCheck()});
+$("#micBtn").innerHTML=MIC;$("#chkMic").innerHTML=MIC;
+$("#micBtn").addEventListener("click",()=>{unlock();Mic.bind(ta,pel,$("#micBtn"));Mic.toggle()});
+$("#clr").addEventListener("click",()=>{ta.value="";pel.textContent="";updWC()});
+$("#skip").addEventListener("click",()=>{S.skip=true;hush()});
+$("#quit").addEventListener("click",()=>{S.run++;S.active=false;Mic.stop();hush();$("#exam").hidden=true;$("#ansBox").hidden=false;$("#home").hidden=false;renderHist();window.scrollTo(0,0)});
+
+/* ───────── 마이크 체크 ───────── */
+const cta=$("#chkTxt");
+$("#chkMic").addEventListener("click",()=>{unlock();Mic.bind(cta,$("#chkPartial"),$("#chkMic"));Mic.toggle()});
+$("#chkClr").addEventListener("click",()=>{cta.value="";$("#chkPartial").textContent="";$("#chkRes").innerHTML=""});
+$("#chkSpeak").addEventListener("click",()=>{unlock();say($("#chkSample").textContent)});
+$("#chkScore").addEventListener("click",()=>{const d=readDiff($("#chkSample").textContent,cta.value);
+ $("#chkRes").innerHTML=cta.value.trim()?`<b style="font-size:22px;color:var(--blue)">${Math.round(d.acc*100)}%</b> <span class="mut sm">인식 정확도</span><div class="diff">${d.html}</div><p class="sm mut">${d.acc>=.85?"인식 상태 좋아요. 바로 연습을 시작하세요.":"조용한 곳에서 휴대폰을 입에서 한 뼘 거리에 두고 또박또박 다시 말해 보세요."}</p>`:`<p class="sm mut">먼저 문장을 말하거나 입력해 주세요.</p>`});
+
+/* ───────── 자동 테스트 ───────── */
+const UA=navigator.userAgent;
+const ENV={ios:/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android:/Android/i.test(UA),framed:(()=>{try{return window.self!==window.top}catch(e){return true}})()};
+const OS=ENV.ios?"ios":ENV.android?"android":"pc";
+const HANGUL=/[\u3131-\u318E\uAC00-\uD7A3]/;
+const FIX={
+ korean:{ios:["설정 → 일반 → 키보드 → 키보드 → 새로운 키보드 추가 → <b>English (US)</b>","같은 키보드 화면 맨 아래 <b>받아쓰기 언어</b>에서 <b>English (US)</b> 체크","입력칸에서 🌐 눌러 스페이스바에 <b>English</b>가 보이게 한 뒤 🎤"],
+  android:["🎤를 누르면 아래에 언어(한국어)가 보여요 → 눌러서 <b>English (US)</b> 선택","Gboard: 설정 → <b>음성 입력</b> → 언어에 <b>English (US)</b> 추가","삼성 키보드: 음성 입력을 <b>Google 음성 입력</b>으로 바꾸고 언어에 English 추가 [추측: 메뉴 이름은 기기마다 달라요]"],
+  pc:["입력 언어를 영어로 바꾼 뒤 다시 말해 보세요","Chrome 브라우저에서 열면 마이크 버튼이 바로 영어로 인식해요"]},
+ none:{ios:["설정 → 일반 → 키보드 → <b>받아쓰기 켜기</b> (키보드에 🎤가 안 보이면 꺼진 상태)","입력칸을 먼저 눌러 키보드를 띄운 뒤 🎤를 눌러야 해요","설정 → 스크린 타임 → 콘텐츠 및 개인정보 보호 제한에서 받아쓰기가 막혀 있지 않은지 확인"],
+  android:["설정 → 애플리케이션 → <b>Google</b>(또는 Gboard) → 권한 → <b>마이크 허용</b>","Gboard: 설정 → 음성 입력 → <b>켜기</b>","입력칸을 먼저 눌러 키보드를 띄운 뒤 🎤를 눌러야 해요"],
+  pc:["Chrome 브라우저로 열고, 주소창 옆 자물쇠 → 마이크 <b>허용</b>","컴퓨터에 마이크가 연결돼 있는지 확인"]}};
+const fixList=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const ALONE=`<p class="sm" style="margin:10px 0 0">💡 <b>설정 없이 자동으로 영어 인식</b>을 쓰려면, 이 페이지 파일(index.html)을 https 주소에 올려 휴대폰 ${ENV.ios?"Safari":"Chrome"}로 여세요. 그 화면에서는 마이크 버튼이 키보드 설정과 상관없이 영어로만 받아써요.</p>`;
+let WZ=0;
+function wzStep(txt,st){const ol=$("#wzSteps");const li=document.createElement("li");li.className=st||"run";li.innerHTML=`<i>${st==="ok"?"✓":st==="no"?"✗":"…"}</i><span>${txt}</span>`;ol.appendChild(li);return li}
+function wzSet(li,st,txt){li.className=st;li.querySelector("i").textContent=st==="ok"?"✓":st==="no"?"✗":"…";if(txt)li.querySelector("span").innerHTML=txt}
+function wzEnv(){const os={ios:"아이폰/아이패드",android:"안드로이드",pc:"컴퓨터"}[OS];
+ const eng=Mic.kind==="claude"?"Claude 받아쓰기":Mic.kind==="native"&&!Mic.blocked?"브라우저 음성인식(영어 고정)":"키보드 받아쓰기만 가능";
+ return `기기: <b>${os}</b> · 화면: <b>${ENV.framed?"Claude 안에서 열림":"브라우저 단독"}</b> · 엔진: <b>${eng}</b>`}
+$("#wzGo").addEventListener("click",()=>{unlock();const id=++WZ;$("#wzSteps").innerHTML="";$("#wzOut").innerHTML="";
+ const target="Hello, how are you today?";$("#chkSample").textContent=target;cta.value="";$("#chkRes").innerHTML="";
+ wzStep(wzEnv(),"ok");
+ Mic.bind(cta,$("#chkPartial"),$("#chkMic"));
+ const usable=Mic.kind==="claude"||(Mic.kind==="native"&&!Mic.blocked);
+ if(usable){const li=wzStep(`1단계 마이크 버튼 테스트 — 위 문장 <b>"${target}"</b>를 영어로 말하세요 <span class="cd"></span>`);Mic.start();wzWatch(id,li,12,"mic",target)}
+ else wzKb(id,target)});
+function wzKb(id,target){Mic.stop();document.querySelectorAll(".kbHint").forEach(e=>e.hidden=false);
+ const li=wzStep(`자동 전환 → <b>키보드 받아쓰기</b> 테스트: 아래 입력칸을 누르고 → 키보드를 <b>English</b>로 → 🎤 누르고 <b>"${target}"</b> 말하기 <span class="cd"></span>`);
+ try{cta.focus()}catch(e){}cta.scrollIntoView({behavior:"smooth",block:"center"});wzWatch(id,li,30,"kb",target)}
+function wzWatch(id,li,sec,mode,target){const t0=Date.now();let last="",stable=0;
+ const h=setInterval(()=>{if(id!==WZ){clearInterval(h);return}
+  const el=(Date.now()-t0)/1000,cd=li.querySelector(".cd");if(cd)cd.textContent=Math.max(0,Math.ceil(sec-el))+"초";
+  if(mode==="mic"&&Mic.blocked){clearInterval(h);wzSet(li,"no","1단계 마이크 버튼: 이 화면에서는 마이크가 막혀 있어요");wzKb(id,target);return}
+  const v=cta.value.trim()+" "+$("#chkPartial").textContent.trim();
+  if(v.trim()&&v===last)stable+=.3;else stable=0;last=v;
+  if(v.trim()&&(stable>=1.5||HANGUL.test(v))){clearInterval(h);wzEval(id,li,mode,target);return}
+  if(el>=sec){clearInterval(h);if(mode==="mic"){wzSet(li,"no","1단계 마이크 버튼: 입력된 소리가 없어요 (권한 거부 또는 인식 실패)");wzKb(id,target)}else wzEval(id,li,mode,target)}},300)}
+function wzEval(id,li,mode,target){if(mode==="mic")Mic.stop();
+ const text=(cta.value.trim()||$("#chkPartial").textContent.trim());const how=mode==="mic"?"마이크 버튼":"키보드 받아쓰기";const out=$("#wzOut");
+ if(HANGUL.test(text)){wzSet(li,"no",`${how}: <b>한국어로 받아써지고 있어요</b> → "${esc(text.slice(0,40))}"`);
+  out.innerHTML=`<div class="fix bad"><b>영어로 바꾸는 방법 (${OS==="ios"?"아이폰":OS==="android"?"안드로이드":"컴퓨터"})</b>${fixList(FIX.korean[OS])}<p class="sm" style="margin:8px 0 0">바꾼 뒤 <b>텍스트 지우기</b> → 다시 <b>자동 테스트 시작</b>을 눌러 확인하세요.</p>${ALONE}</div>`;return}
+ if(!toks(text).length){wzSet(li,"no",`${how}: 입력된 글자가 없어요`);
+  out.innerHTML=`<div class="fix bad"><b>받아쓰기가 동작하지 않을 때</b>${fixList(FIX.none[OS])}${ALONE}</div>`;return}
+ const d=readDiff(target,text),p=Math.round(d.acc*100);
+ if(d.acc>=.6){wzSet(li,"ok",`${how}: <b>영어로 정상 입력</b> (정확도 ${p}%)`);save("tsk_vok",{m:mode,d:Date.now()});
+  out.innerHTML=`<div class="fix good"><b>✓ 준비 완료!</b> 연습할 때 ${mode==="mic"?"<b>빨간 마이크 버튼</b>을 누르고 말하면 돼요.":"<b>입력칸을 누르고 키보드 🎤</b>로 말하면 돼요. 키보드가 English인지만 확인하세요."}<div class="diff">${d.html}</div></div>`;
+  $("#micCheck").open=false;setTimeout(()=>{$("#micCheck").open=true},0);return}
+ wzSet(li,"no",`${how}: 영어로 입력은 되지만 정확도가 낮아요 (${p}%)`);
+ out.innerHTML=`<div class="fix warn"><b>인식은 되고 있어요.</b> 조용한 곳에서 휴대폰을 입에서 한 뼘 거리에 두고, 단어를 또박또박 끊어 다시 말해 보세요.<div class="diff">${d.html}</div></div>`}
+function koCheck(){const w=$("#koWarn");if(HANGUL.test(ta.value)){w.hidden=false;w.innerHTML=`<b>한국어로 받아써지고 있어요.</b> 키보드를 English로 바꾸고 🎤 받아쓰기 언어도 English로 바꿔 주세요.${fixList(FIX.korean[OS].slice(0,2))}`}else w.hidden=true}
+
+/* ───────── 시작 ───────── */
+S.t=Math.min(9,Math.max(0,load("tsk_t",0)|0));
+renderTips(0);renderTests();renderHist();Mic.init();
+if(!load("tsk_vok",null))$("#micCheck").open=true;
+try{speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+</body>
+</html>
