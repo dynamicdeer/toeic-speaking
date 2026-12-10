@@ -8,25 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 시험장 CBT 화면처럼 단정하고 집중되는 도구
-   IDEA: 실제 토익스피킹 수험 단말기 — 상단 문항 바, 카운트다운, 녹음 버튼
-   PICTURE: 진행 중인 문항 화면(타이머 바 + 녹음 패널)이 곧 그림
-   COLOUR and TYPE: 흰 바탕, 신호 블루 #0a5cff, 타이머 앰버, 녹음 레드, 정답 그린 / Figtree + Noto Sans KR
-   LAYOUT: 휴대폰 한 열, 760px 중앙 정렬, 시험 중엔 상단 바 고정 */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0e1116);--card:light-dark(#ffffff,#171b22);--ink:light-dark(#14171c,#e9edf3);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#e1e6ee,#2a313c);--blue:#0a5cff;--blueS:light-dark(#e8efff,#16264a);--amber:#ffb400;--red:#e6261f;--green:#00a05a;--greenS:light-dark(#e3f6ec,#123222);--redS:light-dark(#fde8e7,#3a1716);--amberS:light-dark(#fff4d6,#3a2e0e)}
+/* VOICE: 오래 봐도 편한 조용한 연습 도구
+   IDEA: 독서등 아래 시험지 — 눈부심 없는 회녹색 종이, 차분한 잉크
+   PICTURE: 문항 화면(타이머 + 답변 패널)이 곧 그림, PC에선 문제·답변 좌우 배치
+   COLOUR and TYPE: 저채도 바탕(라이트 #eef1ec / 다크 #1b1e21), 순흑·순백 피함, 강조는 차분한 청록 / Figtree + Noto Sans KR, 넉넉한 행간
+   LAYOUT: 휴대폰 한 열, 960px 이상 두 열(홈: 노하우·체크 | 시험선택·기록, 시험: 문제 | 답변) */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#1b1e21);--card:light-dark(#f9faf7,#24282c);--ink:light-dark(#2c312e,#d9ddd6);--mut:light-dark(#69716b,#9aa29b);--line:light-dark(#dde2da,#353a3f);--blue:light-dark(#2f6f86,#7fb3c4);--blueS:light-dark(#e2ecee,#243238);--amber:light-dark(#b9812a,#d6a75a);--red:light-dark(#b8564b,#d98a80);--green:light-dark(#3f7f5a,#8cc4a0);--greenS:light-dark(#e2eee5,#22322a);--redS:light-dark(#f4e4e1,#3a2826);--amberS:light-dark(#f4ecdc,#332c20);--onb:light-dark(#ffffff,#16191b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Figtree,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;letter-spacing:.005em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
 h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
 button,textarea,select{font:inherit;color:inherit}
 button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;cursor:pointer}
 button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.pri{background:var(--blue);border-color:var(--blue);color:var(--onb)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
 .mut{color:var(--mut)}.sm{font-size:13px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-details>summary{cursor:pointer;list-style:none;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details>summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"＋";color:var(--blue);font-size:22px}
 details[open]>summary::after{content:"－"}
@@ -37,27 +37,30 @@ details[open]>summary::after{content:"－"}
 
 <style>
 .hero{padding:22px 2px 6px}
-.hero h1{font-size:clamp(28px,7vw,40px);font-weight:800}
+.hero h1{font-size:clamp(26px,6vw,40px);font-weight:700}
+.fz{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.fz button{min-height:34px;padding:0 10px;border-radius:999px;font-size:14px}.fz button[aria-pressed=true]{background:var(--blueS);border-color:var(--blue);color:var(--blue)}
+.cols{display:grid;gap:0 20px}@media(min-width:960px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.colA{position:sticky;top:8px}}
 .hero p{margin:8px 0 0;color:var(--mut)}
-.goal{display:inline-flex;gap:6px;align-items:center;background:var(--blueS);color:var(--blue);font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px;margin-top:10px}
+.goal{display:inline-flex;gap:6px;align-items:center;background:var(--blueS);color:var(--blue);font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin-top:10px}
 </style>
 <div class="wrap" id="home">
 <header class="hero">
   <h1>토익스피킹 140+ CBT 트레이너</h1>
   <p>실제 시험 순서·시간 그대로 11문항. 말한 내용이 글자로 바로 나오고, 맞은 곳·틀린 곳을 확인할 수 있어요.</p>
-  <span class="goal">목표 IH · 140점 이상</span>
+  <span class="goal">목표 IH · 140점 이상</span><span class="fz" id="fz" role="group" aria-label="글자 크기"><button data-z="0.92">작게</button><button data-z="1">보통</button><button data-z="1.12">크게</button></span>
 </header>
 
 <style>
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
 .tabs button{flex:none;min-height:38px;border-radius:999px;font-size:14px;scroll-snap-align:start}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
 .tip{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .tip li{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
 .tip b{color:var(--blue)}
 .tmpl{font-family:Figtree,system-ui;background:var(--blueS);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:8px}
 .tmpl em{font-style:normal;color:var(--blue);font-weight:700}
 </style>
+<div class="cols"><div class="colA">
 <details class="card" id="tips" open>
   <summary>고득점 노하우 · 연습 전에 매번 보기</summary>
   <div class="tabs" id="tipTabs" role="tablist"></div>
@@ -68,10 +71,10 @@ details[open]>summary::after{content:"－"}
 .eng{display:flex;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:var(--bg);font-size:14px;margin:8px 0}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
 .dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}
-.mic{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);border-color:var(--red);color:#fff;flex:none}
+.mic{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);border-color:var(--red);color:var(--onb);flex:none}
 .mic svg{width:24px;height:24px}
 .mic.on{animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,38,31,.5)}100%{box-shadow:0 0 0 16px rgba(230,38,31,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,86,75,.45)}100%{box-shadow:0 0 0 14px rgba(184,86,75,0)}}
 textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;font-size:16px;line-height:1.55;resize:vertical}
 .partial{min-height:24px;margin:6px 2px;color:var(--blue);font-style:italic;font-size:15px}
 .kbHint{background:var(--amberS);border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 8px}
@@ -82,12 +85,12 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <style>
   .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
   .steps li{display:flex;gap:10px;align-items:flex-start;font-size:15px;background:var(--bg);border-radius:12px;padding:9px 12px}
-  .steps i{font-style:normal;font-weight:800;width:1.2em;flex:none;text-align:center}
+  .steps i{font-style:normal;font-weight:700;width:1.2em;flex:none;text-align:center}
   .steps .ok i{color:var(--green)}.steps .no i{color:var(--red)}.steps .run i{color:var(--amber)}
   .fix{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
   .fix.good{background:var(--greenS)}.fix.bad{background:var(--redS)}.fix.warn{background:var(--amberS)}
   .fix ol{margin:6px 0 0;padding-left:20px}.fix li{margin:3px 0}
-  .cd{font-variant-numeric:tabular-nums;font-weight:800;color:var(--blue)}
+  .cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue)}
   </style>
   <p class="sm mut" style="margin:4px 0 0">버튼 하나로 마이크 → 받아쓰기 순서로 자동 점검하고, 안 되면 내 폰에 맞는 해결 방법을 알려 줘요.</p>
   <button class="pri big" id="wzGo">음성 입력 자동 테스트 시작</button>
@@ -113,10 +116,11 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   </ul>
 </details>
 
+</div><div class="colB">
 <style>
 .tests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
 .tests button{padding:0;font-size:15px}
-.tests button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tests button[aria-pressed=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
 .qgrid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 10px;min-height:58px;text-align:left}
 .qgrid small{color:var(--mut);font-weight:400;font-size:13px}
@@ -147,31 +151,34 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="bars" id="bars"></div>
   <ul class="hist" id="hist"></ul>
 </section>
+</div></div>
 </div>
 
 <style>
-#exam{max-width:760px;margin:0 auto;padding:0 0 60px}
-.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--card);padding:10px 14px;display:flex;align-items:center;gap:10px}
+#exam{max-width:1180px;margin:0 auto;padding:0 0 64px}
+.exg{display:grid;gap:0 20px}@media(min-width:960px){.exg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;padding-top:4px}.aside{position:sticky;top:132px}.aside .ans{margin-top:12px}.passage{font-size:20px}}
+.top{position:sticky;top:0;z-index:5;background:light-dark(#2f6f86,#28424b);color:light-dark(#fff,#d9ddd6);padding:10px 16px;display:flex;align-items:center;gap:10px;border-radius:0 0 14px 14px}
 .top b{font-size:17px;white-space:nowrap}
 .top .pn{flex:1;font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top button{min-height:38px;background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
-.timer{background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+.timer{position:sticky;top:58px;z-index:4;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:12px 16px 10px;margin:0 0 4px}
 .tl{display:flex;justify-content:space-between;align-items:baseline}
 .tl b{font-size:16px}
-.tl .t{font-size:clamp(30px,9vw,40px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.tl .t{font-size:clamp(28px,8vw,38px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .prog{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;margin-top:8px}
 .prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s linear}
 .timer.resp .prog i{background:var(--red)}.timer.resp .tl b{color:var(--red)}
-.ex{padding:0 14px}
+.ex{padding:0 16px}
 .dir{font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
-.passage{font-size:19px;line-height:1.75;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.passage{font-size:18px;line-height:1.85;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
 .scene{background:var(--sb);border-radius:16px;padding:18px 10px;margin-top:12px;display:grid;gap:10px;aspect-ratio:4/3;align-content:space-evenly;box-shadow:inset 0 -40px 60px rgba(0,0,0,.06)}
-.scene div{display:flex;justify-content:space-around;font-size:clamp(38px,12vw,64px);line-height:1}
+.scene div{display:flex;justify-content:space-around;font-size:clamp(34px,10vw,58px);line-height:1}
+:root[data-theme=dark] .scene,.scene{filter:none}@media(prefers-color-scheme:dark){.scene{filter:brightness(.82) saturate(.85)}}:root[data-theme=dark] .scene{filter:brightness(.82) saturate(.85)}:root[data-theme=light] .scene{filter:none}
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
 .qbox .topic{font-size:14px;color:var(--mut)}
 .qbox .q{font-size:18px;font-weight:600;margin-top:8px}
-table.info{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;background:var(--card);border-radius:12px;overflow:hidden}
-table.info caption{caption-side:top;text-align:left;font-weight:800;font-size:15px;padding:10px 12px;background:var(--blueS);color:var(--ink)}
+table.info{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin-top:12px;background:var(--card);border-radius:12px;overflow:hidden}
+table.info caption{caption-side:top;text-align:left;font-weight:700;font-size:15px;padding:10px 12px;background:var(--blueS);color:var(--ink)}
 table.info td{border-top:1px solid var(--line);padding:8px 10px;vertical-align:top}
 table.info td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .ans{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
@@ -181,10 +188,13 @@ table.info td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;f
 <section id="exam" hidden>
   <div class="top"><b id="qno">Q1 / 11</b><span class="pn" id="pname"></span><button id="quit">종료</button></div>
   <div class="timer" id="timer"><div class="tl"><b id="plabel">준비</b><span class="t" id="ptime">0:45</span></div><div class="prog"><i id="pbar"></i></div></div>
-  <div class="ex">
+  <div class="ex exg">
+   <div class="qside">
     <div class="say" id="sayBox" hidden style="margin-top:12px">문제 음성 재생 중…</div>
     <div class="dir" id="dir"></div>
     <div id="stage"></div>
+   </div>
+   <div class="aside">
     <div class="ans dim" id="ansBox">
       <div class="row">
         <button class="mic" id="micBtn" aria-label="말하기 시작/정지"></button>
@@ -198,13 +208,14 @@ table.info td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;f
       <div class="row" style="margin-top:8px"><button id="clr">텍스트 지우기</button><button id="skip" class="pri" style="margin-left:auto">건너뛰기 ▶</button></div>
     </div>
     <div id="result"></div>
+   </div>
   </div>
 </section>
 
 <style>
 .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
 .score{display:flex;align-items:baseline;gap:10px}
-.score b{font-size:40px;font-weight:800;line-height:1;color:var(--blue)}
+.score b{font-size:38px;font-weight:700;line-height:1;color:var(--blue)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font-size:13px;border-radius:999px;padding:4px 10px;background:var(--bg)}
 .chip.ok{background:var(--greenS);color:var(--green);font-weight:600}
@@ -212,14 +223,14 @@ table.info td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;f
 .diff{font-size:17px;line-height:1.9;margin-top:10px}
 .diff .ok{color:var(--green)}
 .diff .miss{color:var(--red);text-decoration:line-through;background:var(--redS);border-radius:4px;padding:0 2px}
-.diff .ex{color:#b7791f;background:var(--amberS);border-radius:4px;padding:0 3px}
+.diff .ex{color:var(--amber);background:var(--amberS);border-radius:4px;padding:0 3px}
 .model{background:var(--blueS);border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
 .mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
 .mx div{background:var(--bg);border-radius:12px;padding:8px 4px}
 .mx b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .mx span{font-size:12px;color:var(--mut)}
 .rv h3{font-size:17px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;max-width:92vw}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;max-width:92vw}
 </style>
 <div class="toast" id="toast" hidden></div>
 
@@ -590,9 +601,13 @@ function wzEval(id,li,mode,target){if(mode==="mic")Mic.stop();
  out.innerHTML=`<div class="fix warn"><b>인식은 되고 있어요.</b> 조용한 곳에서 휴대폰을 입에서 한 뼘 거리에 두고, 단어를 또박또박 끊어 다시 말해 보세요.<div class="diff">${d.html}</div></div>`}
 function koCheck(){const w=$("#koWarn");if(HANGUL.test(ta.value)){w.hidden=false;w.innerHTML=`<b>한국어로 받아써지고 있어요.</b> 키보드를 English로 바꾸고 🎤 받아쓰기 언어도 English로 바꿔 주세요.${fixList(FIX.korean[OS].slice(0,2))}`}else w.hidden=true}
 
+/* ───────── 글자 크기 ───────── */
+function setZ(z){document.body.style.zoom=z;document.querySelectorAll("#fz button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.z===z)));save("tsk_z",z)}
+$("#fz").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setZ(+b.dataset.z)});
+
 /* ───────── 시작 ───────── */
 S.t=Math.min(9,Math.max(0,load("tsk_t",0)|0));
-renderTips(0);renderTests();renderHist();Mic.init();
+setZ([0.92,1,1.12].includes(+load("tsk_z",1))?+load("tsk_z",1):1);renderTips(0);renderTests();renderHist();Mic.init();
 if(!load("tsk_vok",null))$("#micCheck").open=true;
 try{speechSynthesis.getVoices()}catch(e){}
 }
